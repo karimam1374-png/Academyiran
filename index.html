@@ -622,9 +622,9 @@ function wsHtml(r){const w=r.ws;if(!w||(!(w.q||[]).length&&!(w.imgs||[]).length)
  return h}
 
 /* ----- دوره پشتیبان ----- */
-function vCourse(){const c=VP.c,p7=c=='p7',sec=p7?(VP.sec||'jam'):'',tb=p7?(sec=='jam'?((VP.tab=='rp'||!VP.tab)?'pl':VP.tab):'ev'):(VP.tab||'pl'),L=S.st.filter(s=>inC(s,c));let h=top(CRS[c].n,fd(L.length)+' دانش‌آموز');
+function vCourse(){const c=VP.c,p7=c=='p7',sec=p7?(VP.sec||'jam'):'',tb=p7?(sec=='jam'?((VP.tab=='ev'||VP.tab=='pl'||VP.tab=='stu')?VP.tab:'ev'):'ev'):(VP.tab||'pl'),L=S.st.filter(s=>inC(s,c));let h=top(CRS[c].n,fd(L.length)+' دانش‌آموز');
  if(p7){const MS={jam:'آزمون جامع',pro:'آزمون پیشرفت تحصیلی ریاضی',mok:'دوره مکمل'};h+=`<div class="tabs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible;font-weight:800">${Object.keys(MS).map(x=>`<button class="${sec==x?'on':''}" data-a="csec:${x}" style="white-space:normal;line-height:1.6;padding:10px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0"><span style="font-size:20px">${EVK[x].i}</span><span>${MS[x]}</span></button>`).join('')}</div>`}
- if(!p7||sec=='jam')h+=`<div class="tabs"><button class="${tb=='pl'?'on':''}" data-a="ctab:pl">📚 برنامه مطالعاتی</button><button class="${tb=='stu'?'on':''}" data-a="ctab:stu">🧑‍🎓 دانش‌آموزان</button>${!p7?`<button class="${tb=='rp'?'on':''}" data-a="ctab:rp">📝 کارنامه</button>`:''}<button class="${tb=='gr'?'on':''}" data-a="ctab:gr">📊 گزارش عمومی</button>${p7?`<button class="${tb=='ev'?'on':''}" data-a="ctab:ev">🎯 ارزیابی</button>`:''}</div>`;
+ if(!p7||sec=='jam')h+=p7?`<div class="tabs"><button class="${tb=='ev'?'on':''}" data-a="ctab:ev">🎯 ارزیابی آزمون جامع</button><button class="${tb=='pl'?'on':''}" data-a="ctab:pl">📚 برنامه مطالعاتی</button><button class="${tb=='stu'?'on':''}" data-a="ctab:stu">🧑‍🎓 دانش‌آموزان دوره</button></div>`:`<div class="tabs"><button class="${tb=='pl'?'on':''}" data-a="ctab:pl">📚 برنامه مطالعاتی</button><button class="${tb=='stu'?'on':''}" data-a="ctab:stu">🧑‍🎓 دانش‌آموزان</button><button class="${tb=='rp'?'on':''}" data-a="ctab:rp">📝 کارنامه</button><button class="${tb=='gr'?'on':''}" data-a="ctab:gr">📊 گزارش عمومی</button></div>`;
  if(p7&&sec!='jam')h+=evTab(c,L,sec);
  else if(tb=='pl')h+=gpTab(c);
  else if(tb=='gr')h+=grBody(c);
@@ -765,7 +765,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(k=='evAll')return evSendAll(a[1]);
  if(k=='evSave'){D.date=nd(D.date);if(!okd(D.date))return toast('تاریخ را از تقویم انتخاب کنید.');if(D.k=='jam'){const R=D.rows.filter(r=>String(r.s).trim()).map(r=>({s:r.s.trim(),ok:+nd(r.ok)||0,bad:+nd(r.bad)||0,bl:+nd(r.bl)||0}));if(!R.some(r=>r.ok+r.bad+r.bl>0))return toast('تعداد سوال‌های حداقل یک درس را وارد کنید.');D.rows=R}
   D.ts=Date.now();delete D._new;const i=S.ev.findIndex(x=>x.id==D.id);if(i>=0)S.ev[i]=D;else S.ev.push(D);save();const e=D;D=null;if(a[1]=='1'){back();setTimeout(()=>evSend(e.id),60);return}toast('✓ ذخیره شد');return back()}
- if(k=='csec'){VP.sec=a[1];if(a[1]=='jam'&&!VP.tab)VP.tab='pl';return render()}
+ if(k=='csec'){VP.sec=a[1];if(a[1]=='jam'&&!VP.tab)VP.tab='ev';return render()}
   if(k=='ctab'){VP.tab=a[1];if(a[1]=='gr')wk=0;return render()}
  if(k=='set'){D[a[1]]=a[1]=='d'?+a[2]:(a[2]);if(a[1]=='sid'&&V=='rpEdit'){}return render()}
  if(k=='tgs'){const i=D.sids.indexOf(a[1]);if(i>=0)D.sids.splice(i,1);else D.sids.push(a[1]);return render()}
