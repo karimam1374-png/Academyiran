@@ -331,6 +331,12 @@ input[type=range]{padding:0;height:34px;accent-color:var(--a)}
 .fst .a1{background:#dbeafe;border-color:#bfdbfe}.fst .a1 b{color:#1d4ed8}.fst .a2{background:#ede9fe;border-color:#ddd6fe}.fst .a2 b{color:#6d28d9}.fst .a3{background:#ccfbf1;border-color:#99f6e4}.fst .a3 b{color:#0f766e}.fst .a4{background:#fef3c7;border-color:#fde68a}.fst .a4 b{color:#b45309}
 .fgr{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-bottom:6px}.fgr>.k{margin:0}
 @media(max-width:700px){.fst{grid-template-columns:1fr 1fr}.fgr{grid-template-columns:1fr}.fla{width:100%}.fla button{flex:1}}
+
+/* ===== v104: ایجاد پرتال کنار زیرتب‌ها ===== */
+.sbt{flex-wrap:wrap;align-items:center}
+.sbt .ptb{flex:0 0 auto;min-width:0;border:0;border-radius:999px;padding:8px 22px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 4px 12px #16a34a44}
+.sbt .ptn{flex:1 1 220px;max-width:360px;margin:0;height:40px;border-radius:999px;padding:0 16px;font-size:14px}
+@media(max-width:620px){.sbt .ptn{flex:1 0 100%;max-width:none}.sbt .ptb{flex:1}}
 </style></head><body><div id="app"></div><div id="dp"></div><div id="ov"></div><div id="wsf"></div><div id="toast"></div>
 <script>
 (function(){'use strict';
@@ -407,7 +413,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۰۳';const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۰۴';const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -730,7 +736,7 @@ const p7Cur=()=>p7P().cur,p7F=()=>p7P().per[0].id,p7Nm=()=>(p7P().per.find(x=>x.
  evPerOf=x=>x.per||p7F(),inEvP=x=>evPerOf(x)==p7Cur();
 function p7PerBar(){const o=p7P();return`<div class="pb"><label class="pbl" for="p7PerSel">📅 نام دوره</label><select id="p7PerSel">${o.per.map(x=>`<option value="${E(x.id)}"${x.id==o.cur?' selected':''}>${E(x.name)}</option>`).join('')}</select><button class="pbi" data-a="p7Ren" title="تغییر نام دوره" aria-label="تغییر نام دوره">✏️</button><button class="pbn" data-a="p7New">➕ ثبت‌نام دوره جدید</button></div>`}
 /* ===== تب «نتایج آزمون جامع» (ادغام ارزیابی + نتایج): ثبت نتایج / گزارش عملکرد ===== */
-function jamResTab(L){const rt=VP.rt=='rp'?'rp':'new';let h=`<div class="sbt"><button class="${rt=='new'?'on':''}" data-a="rtab:new">➕ ثبت نتایج</button><button class="${rt=='rp'?'on':''}" data-a="rtab:rp">📝 گزارش عملکرد</button></div>`;
+function jamResTab(L){const rt=VP.rt=='rp'?'rp':'new';let h=`<div class="sbt"><button class="${rt=='new'?'on':''}" data-a="rtab:new">➕ ثبت نتایج</button><button class="${rt=='rp'?'on':''}" data-a="rtab:rp">📝 گزارش عملکرد</button><button class="ptb" data-a="rxPortal">🌐 ایجاد پرتال</button><input class="ptn" data-f="info.portalName" value="${E(S.info.portalName||'')}" placeholder="نام پرتال (مثلاً کارنامه آذر ماه)" aria-label="نام پرتال"></div>`;
  if(!L.length)return h+'<div class="emp">دانش‌آموزی در این دوره ثبت نشده است. از تب «دانش‌آموزان دوره» اضافه کنید.</div>';
  return h+(rt=='new'?jamNewTab(L):jamRpTab(L))}
 function jamNewTab(L){const B=evBatches('jam',L);
@@ -740,11 +746,11 @@ function jamNewTab(L){const B=evBatches('jam',L);
 function rxBatch(L){const B=evBatches('jam',L);let k=VP.rx;if(!B.some(b=>b.key==k))k=B.length?B[0].key:'';return{B,k,b:B.find(b=>b.key==k)}}
 const rxRec=(s,k)=>S.ev.find(q=>q.sid==s.id&&q.k=='jam'&&evBK(q)==k&&inEvP(q));
 function ptBox(L,k){const noN=L.filter(s=>nidOf(s).length!=10&&rxRec(s,k));
- return`<label class="f">آدرس پرتال روی هاست (اختیاری؛ در کپشن گزارش‌ها درج می‌شود)</label><input data-f="info.portalUrl" dir="ltr" value="${E(S.info.portalUrl||'')}" placeholder="https://example.com/portal-p7.html" style="text-align:left">${noN.length?`<div class="m" style="color:var(--bd);margin-top:6px">⚠ کد ملی ثبت نشده: ${noN.map(s=>E(s.n)).join('، ')} — در «ویرایش دانش‌آموز» کد ملی را وارد کنید.</div>`:''}${PTlast?`<div class="k" style="background:var(--soft);margin:8px 0 0"><b>✓ ${E(PTlast.name)}</b><div class="m">${fd(PTlast.n)} دانش‌آموز • ${fd(PTlast.mb)} مگابایت${PTlast.bad.length?' • بدون کد ملی (حذف‌شده): '+PTlast.bad.map(E).join('، '):''}</div><div class="row" style="margin-top:6px"><button class="bt s" data-a="ptDl">⬇️ ذخیره فایل پرتال</button><button class="bt s g" data-a="ptView">👁 پیش‌نمایش</button></div><button class="bt s g" data-a="ptMsg" style="margin-top:4px">📋 کپی پیام راهنما برای دانش‌آموزان</button></div>`:''}`}
+ return`${noN.length?`<div class="m" style="color:var(--bd);margin-top:6px">⚠ کد ملی ثبت نشده: ${noN.map(s=>E(s.n)).join('، ')} — در «ویرایش دانش‌آموز» کد ملی را وارد کنید.</div>`:''}${PTlast?`<div class="k" style="background:var(--soft);margin:8px 0 0"><b>✓ ${E(PTlast.name)}</b><div class="m">${fd(PTlast.n)} دانش‌آموز • ${fd(PTlast.mb)} مگابایت${PTlast.bad.length?' • بدون کد ملی (حذف‌شده): '+PTlast.bad.map(E).join('، '):''}</div><div class="row" style="margin-top:6px"><button class="bt s" data-a="ptDl">⬇️ ذخیره فایل پرتال</button><button class="bt s g" data-a="ptView">👁 پیش‌نمایش</button></div><button class="bt s g" data-a="ptMsg" style="margin-top:4px">📋 کپی پیام راهنما برای دانش‌آموزان</button></div>`:''}`}
 function jamRpTab(L){const{B,k,b}=rxBatch(L);
  if(!B.length)return'<div class="emp">هنوز نتیجه‌ای ثبت نشده است. از تب «ثبت نتایج»، نتایج یک آزمون جامع را وارد کنید.</div>';
  const R=L.map(s=>({s,e:rxRec(s,k)})),done=R.filter(x=>x.e).sort((x,y)=>(evAll(y.e).pct||0)-(evAll(x.e).pct||0)),rest=R.filter(x=>!x.e);
- let h=`<div class="k" style="border-top:5px solid #2563eb"><label class="f" style="margin-top:0">📝 نام آزمون</label><div style="display:flex;gap:8px;align-items:center"><select id="rxSel" style="margin:0;flex:1;min-width:0">${B.map(x=>`<option value="${E(x.key)}"${x.key==k?' selected':''}>${E(ptLab(x))}</option>`).join('')}</select><button class="bt s" style="margin:0;width:auto;white-space:nowrap;background:#0d9488" data-a="rxPortal">🌐 ایجاد پرتال</button></div><div class="m" style="margin-top:6px">${b?fd(b.n)+' از '+fd(L.length)+' نفر'+(b.avg!=null?' • میانگین '+pctF(b.avg):''):''}</div>${ptBox(L,k)}</div>`;
+ let h=`<div class="k" style="border-top:5px solid #2563eb"><label class="f" style="margin-top:0">📝 نام آزمون</label><div style="display:flex;gap:8px;align-items:center"><select id="rxSel" style="margin:0;flex:1;min-width:0">${B.map(x=>`<option value="${E(x.key)}"${x.key==k?' selected':''}>${E(ptLab(x))}</option>`).join('')}</select></div><div class="m" style="margin-top:6px">${b?fd(b.n)+' از '+fd(L.length)+' نفر'+(b.avg!=null?' • میانگین '+pctF(b.avg):''):''}</div>${ptBox(L,k)}</div>`;
  h+=`<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="bt s" style="width:auto;margin:0" data-a="rxZip:img">🖼 همه‌ی گزارش‌ها (ZIP عکس‌ها)</button><button class="bt s g" style="width:auto;margin:0" data-a="rxZip:pdf">📄 همه‌ی گزارش‌ها (ZIP فایل‌های PDF)</button></div>`;
  h+='<div class="cgrid">'+done.map(({s,e})=>{const q=evAll(e),l=q.pct==null?LV(0):LP(q.pct),rk=evRank(e);return`<div class="k" style="padding:10px 12px"><div class="row" style="gap:10px;align-items:center"><span>${av(s,40)}</span><div style="flex:1;min-width:0"><b style="font-size:16px">${E(s.n)}</b><div class="m">رتبه ${fd(rk.r)} از ${fd(rk.n)}</div></div><span class="sc n" style="background:${l.b};color:${l.c};font-size:14px">${pctF(q.pct)}</span></div><div class="m" style="margin-top:4px">${q.R.map(r=>E(r.s)+' '+pctF(r.pct)).join(' • ')}</div><button class="bt s" data-a="evImg:${e.id}">📤 ارسال گزارش عملکرد</button></div>`}).join('');
  h+=rest.map(({s})=>`<div class="k" style="padding:10px 12px;opacity:.75"><div class="row" style="gap:10px;align-items:center"><span>${av(s,40)}</span><div style="flex:1"><b>${E(s.n)}</b><div class="m">نتیجه‌ای برای این آزمون ثبت نشده است</div></div></div></div>`).join('')+'</div>';
@@ -1165,9 +1171,9 @@ async function portalBuild(){
   recs.push({x:Array.from(bits.slice(32,48),q=>q.toString(16).padStart(2,'0')).join(''),v:b64e(iv),c:b64e(ct)})}}
  catch(e){$('#toast').style.display='none';return toast('ساخت پرتال ناموفق بود.')}
  recs.sort((a,b)=>a.x<b.x?-1:1);
- const ttl=X.length==1?'کارنامه '+(X[0].title||'آزمون جامع'):'کارنامه آزمون‌های '+CRS.p7.n,data={s:b64e(salt),it:PT_IT,r:recs},rep={'/*FONT*/':fontCss(),'/*BGURL*/':BG,'/*TITLE*/':E(ttl),'/*BRAND*/':E(S.info.brand),'/*TEACHER*/':E(S.info.teacher),'/*DATA*/':JSON.stringify(data),'/*PDF*/':blobToPdf.toString()};
+ const pn=String(S.info.portalName||'').trim(),ttl=pn||(X.length==1?'کارنامه '+(X[0].title||'آزمون جامع'):'کارنامه آزمون‌های '+CRS.p7.n),data={s:b64e(salt),it:PT_IT,r:recs},rep={'/*FONT*/':fontCss(),'/*BGURL*/':BG,'/*TITLE*/':E(ttl),'/*BRAND*/':E(S.info.brand),'/*TEACHER*/':E(S.info.teacher),'/*DATA*/':JSON.stringify(data),'/*PDF*/':blobToPdf.toString()};
  let h=PT_TPL;Object.keys(rep).forEach(k=>{h=h.split(k).join(rep[k])});
- const nm='portal-p7-'+(X.length==1?(X[0].code||'exam'):'all')+'.html';
+ const nm=(pn?pn.replace(/[\\\/|:*?"<>\s]+/g,'-'):'portal-p7-'+(X.length==1?(X[0].code||'exam'):'all'))+'.html';
  PTlast={blob:new Blob([h],{type:'text/html'}),name:nm,n:use.length,bad,ex:X.length,mb:Math.round(h.length/1048576*10)/10};
  $('#toast').style.display='none';toast('✓ فایل پرتال برای '+fd(use.length)+' دانش‌آموز ساخته شد.');render()}
 function ptCard(L){const X=ptExams(),sel=ptSelKeys(),k=PTsel==='*'?'*':(sel[0]?evKey(sel[0]):''),noN=L.filter(s=>nidOf(s).length!=10),ex=sel.length?sel[sel.length-1]:null;
