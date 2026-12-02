@@ -51,7 +51,7 @@ html,body{margin:0}body{background-color:var(--bg);background-image:var(--bgi);b
 button{font:inherit;cursor:pointer}
 .bt{display:block;width:100%;border:0;border-radius:12px;padding:12px 14px;background:var(--a);color:#fff;font-weight:700;font-size:16px;margin:6px 0}
 @media(prefers-color-scheme:dark){.bt{color:#0b1630}}
-.bt.g{background:transparent;color:var(--a);border:2px solid var(--a)}.bt.r{background:var(--bdb);color:var(--bd)}.bt.s{display:inline-block;width:auto;padding:7px 12px;font-size:14px;margin:2px}
+.bt.or{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;border:0}.bt.g{background:transparent;color:var(--a);border:2px solid var(--a)}.bt.r{background:var(--bdb);color:var(--bd)}.bt.s{display:inline-block;width:auto;padding:7px 12px;font-size:14px;margin:2px}
 .chip{display:inline-block;border:1px solid var(--l);background:var(--soft);color:var(--t);border-radius:999px;padding:4px 12px;font-size:13px;margin:2px;font:inherit;font-size:13px}
 .chip.on{background:var(--a);color:#fff;border-color:var(--a)}@media(prefers-color-scheme:dark){.chip.on{color:#0b1630}}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--l);border-radius:12px;background:var(--bg);color:var(--t);margin:4px 0}
@@ -413,7 +413,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۱۲';const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۱۴';const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -789,7 +789,7 @@ function jamResTab(L){const rt=VP.rt=='rp'?'rp':'new';let h=`<div class="sbt"><b
 function jamNewTab(L){const B=evBatches('jam',L);
  let h=`<button class="bt" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)" data-a="evGrid:jam:n">➕ ثبت جدید نتایج آزمون جامع</button>`;
  if(!B.length)return h+'<div class="emp">هنوز نتیجه‌ای برای این دوره ثبت نشده است. روی «ثبت جدید نتایج آزمون جامع» بزنید.</div>';
- return h+'<div class="cgrid">'+B.map((b,i)=>`<div class="k"><div class="row"><div style="flex:1"><b>${E(b.title||'آزمون جامع')}</b>${b.code?` <span class="bdg" style="background:#e4edff;color:#1f3a93">${E(b.code)}</span>`:''}<div class="m">${dsh(b.date)} • ${fd(b.n)} از ${fd(L.length)} نفر${b.avg!=null?' • میانگین '+pctF(b.avg):''}</div></div></div><button class="bt s" data-a="evGrid:jam:${i}">✏️ ویرایش</button><button class="bt s r" data-a="evBDel:jam:${i}">🗑</button></div>`).join('')+'</div>'}
+ return h+'<div class="cgrid">'+B.map((b,i)=>`<div class="k"><div class="row"><div style="flex:1"><b>${E(b.title||'آزمون جامع')}</b>${b.code?` <span class="bdg" style="background:#e4edff;color:#1f3a93">${E(b.code)}</span>`:''}<div class="m">${dsh(b.date)} • ${fd(b.n)} از ${fd(L.length)} نفر${b.avg!=null?' • میانگین '+pctF(b.avg):''}</div></div></div><button class="bt s" data-a="evGrid:jam:${i}">✏️ ویرایش</button><button class="bt s or" data-a="rxAll:${i}">📑 کارنامه‌های دوره</button><button class="bt s r" data-a="evBDel:jam:${i}">🗑</button></div>`).join('')+'</div>'}
 function rxBatch(L){const B=evBatches('jam',L);let k=VP.rx;if(!B.some(b=>b.key==k))k=B.length?B[0].key:'';return{B,k,b:B.find(b=>b.key==k)}}
 const rxRec=(s,k)=>S.ev.find(q=>q.sid==s.id&&q.k=='jam'&&evBK(q)==k&&inEvP(q));
 function ptBox(L,k){const noN=L.filter(s=>nidOf(s).length!=10&&rxRec(s,k));
@@ -802,16 +802,41 @@ function jamRpTab(L){const{B,k,b}=rxBatch(L);
  h+='<div class="cgrid">'+done.map(({s,e})=>{const q=evAll(e),l=q.pct==null?LV(0):LP(q.pct),rk=evRank(e);return`<div class="k" style="padding:10px 12px"><div class="row" style="gap:10px;align-items:center"><span>${av(s,40)}</span><div style="flex:1;min-width:0"><b style="font-size:16px">${E(s.n)}</b><div class="m">رتبه ${fd(rk.r)} از ${fd(rk.n)}</div></div><span class="sc n" style="background:${l.b};color:${l.c};font-size:14px">${pctF(q.pct)}</span></div><div class="m" style="margin-top:4px">${q.R.map(r=>E(r.s)+' '+pctF(r.pct)).join(' • ')}</div><button class="bt s" data-a="evImg:${e.id}">📤 ارسال گزارش عملکرد</button></div>`}).join('');
  h+=rest.map(({s})=>`<div class="k" style="padding:10px 12px;opacity:.75"><div class="row" style="gap:10px;align-items:center"><span>${av(s,40)}</span><div style="flex:1"><b>${E(s.n)}</b><div class="m">نتیجه‌ای برای این آزمون ثبت نشده است</div></div></div></div>`).join('')+'</div>';
  return h+`<details class="k full"><summary style="cursor:pointer;font-weight:700">👤 گزارش جامع همه‌ی آزمون‌ها به تفکیک دانش‌آموز</summary><div style="margin-top:10px">${evStuList(L)}</div></details>`}
+
+/* ===== یک فایل PDF شامل همه‌ی کارنامه‌های یک آزمون جامع (هر دانش‌آموز یک صفحه) ===== */
+async function blobsToPdf(blobs){const enc=new TextEncoder(),parts=[],off=[];let len=0;
+ const push=x=>{const b=typeof x=='string'?enc.encode(x):x;parts.push(b);len+=b.length},obj=(n,t)=>{off[n]=len;push(n+' 0 obj\n'+t+'\nendobj\n')};
+ const dimOf=async(buf,blob)=>{let i=2;while(i+9<buf.length){if(buf[i]!=0xFF){i++;continue}const m=buf[i+1];if(m==0xFF){i++;continue}if(m>=0xC0&&m<=0xCF&&m!=0xC4&&m!=0xC8&&m!=0xCC)return[(buf[i+7]<<8)|buf[i+8],(buf[i+5]<<8)|buf[i+6]];if(m==0xD8||m==0x01||(m>=0xD0&&m<=0xD7)){i+=2;continue}i+=2+((buf[i+2]<<8)|buf[i+3])}
+  return await new Promise((ok,no)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok([im.naturalWidth,im.naturalHeight])};im.onerror=no;im.src=u})};
+ const N=blobs.length,PW=595.28;push('%PDF-1.4\n');
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+blobs.map((_,i)=>(3+3*i)+' 0 R').join(' ')+']/Count '+N+'>>');
+ for(let i=0;i<N;i++){const buf=new Uint8Array(await blobs[i].arrayBuffer()),dm=await dimOf(buf,blobs[i]),w=dm[0],h=dm[1],PH=+(PW*h/w).toFixed(2),p=3+3*i;
+  obj(p,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 '+(p+1)+' 0 R>>>>/Contents '+(p+2)+' 0 R>>');
+  off[p+1]=len;push((p+1)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+w+'/Height '+h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+buf.length+'>>\nstream\n');push(buf);push('\nendstream\nendobj\n');
+  const c='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';obj(p+2,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream')}
+ const tot=3+3*N,x=len;let t='xref\n0 '+tot+'\n0000000000 65535 f \n';for(let i=1;i<tot;i++)t+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+ push(t+'trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+async function rxAll(i){if(window.gBusy)return;const L=gStu(),B=evBatches('jam',L),b=B[+i];if(!b)return;
+ const R=L.map(s=>rxRec(s,b.key)).filter(Boolean).sort((x,y)=>(evAll(y).pct||0)-(evAll(x).pct||0));
+ if(!R.length)return toast('هنوز کارنامه‌ای برای این آزمون ساخته نشده است.');
+ window.gBusy=1;const bl=[];
+ try{for(let n=0;n<R.length;n++){toast('در حال ساخت کارنامه '+fd(n+1)+' از '+fd(R.length)+'…');bl.push(await ptRecomp(await htmlImg(jamHtml(R[n]),760,1.5),.85))}
+  const pdf=await blobsToPdf(bl),nm='karnameh-dore-'+String(b.key).replace(/[\\\/|:*?"<>\s]+/g,'-')+'.pdf',f=new File([pdf],nm,{type:'application/pdf'}),ttl=(b.title||'آزمون جامع')+(b.code?' ('+b.code+')':''),msg='📑 کارنامه‌های '+ttl+' — '+fd(R.length)+' دانش‌آموز';
+  let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+  const o=$('#ov');o.className='on';o.innerHTML=`<div class="bar" style="margin:auto;max-width:420px;border-radius:18px"><p class="m" style="text-align:center;margin:0 0 8px"><b>✓ فایل کارنامه‌های دوره آماده شد</b><br>${E(ttl)}<br>${fd(R.length)} کارنامه در یک فایل PDF • ${fd(Math.max(1,Math.round(pdf.size/1048576*10)/10))} مگابایت</p>${can?'<button class="bt" id="rxaS" style="background:linear-gradient(135deg,#fb923c,#ea580c)">📤 ارسال فایل (ایتا، بله، ...)</button>':''}<button class="bt g" id="rxaD">💾 ذخیره فایل PDF</button><button class="bt r" id="rxaX">✕ بستن</button></div>`;
+  const cl=()=>{o.className='';o.innerHTML=''};$('#rxaX').onclick=cl;$('#rxaD').onclick=()=>{dlFile(f);toast('✓ فایل ذخیره شد')};
+  const sb=$('#rxaS');if(sb)sb.onclick=async()=>{try{await navigator.share({files:[f],title:ttl,text:msg});toast('✓ ارسال شد')}catch(e){if(e&&e.name!='AbortError'){dlFile(f);toast('ارسال مستقیم ممکن نشد؛ فایل ذخیره شد.')}}}
+ }catch(err){toast('ساخت فایل ناموفق بود.')}finally{window.gBusy=0}}
 async function rxZip(kind){if(window.gBusy)return;const L=gStu(),{k}=rxBatch(L),R=L.map(s=>rxRec(s,k)).filter(Boolean);if(!R.length)return toast('هنوز اطلاعاتی وارد نشده است.');window.gBusy=1;const files=[];
  try{for(let i=0;i<R.length;i++){toast('در حال ساخت '+fd(i+1)+' از '+fd(R.length)+'…');const e=R[i],bl=await htmlImg(jamHtml(e),760);let data,ext='jpg';if(kind=='pdf'){data=new Uint8Array(await new Blob([await blobToPdf(bl)]).arrayBuffer());ext='pdf'}else data=new Uint8Array(await bl.arrayBuffer());files.push({name:String(i+1).padStart(2,'0')+'-'+stN(e.sid).replace(/\s+/g,'-')+'.'+ext,data})}
  dlFile(new File([zipStore(files)],'natayej-'+String(k).replace(/[\\\/|:*?"<>\s]+/g,'-')+'.zip',{type:'application/zip'}));toast('✓ فایل ZIP ساخته شد ('+fd(R.length)+' گزارش جداگانه)')}catch(err){toast('ساخت خروجی‌ها ناموفق بود.')}finally{window.gBusy=0}}
 
 document.addEventListener('change',e=>{const t=e.target;if(V!='course'||VP.c!='p7')return;if(t.classList&&t.classList.contains('sgpq')){sgPqIn(t);return}if(t.id=='sgSessSel'){VP.sess=t.value;render()}if(t.id=='p7PerSel'){p7P().cur=t.value;VP.rx='';VP.sess='';VP.ptk='';VP.gid=null;PTlast=null;PTsel=null;save();render()}if(t.id=='ptPgSel'){VP.ptk=t.value;render()}if(t.id=='rxSel'){VP.rx=t.value;PTsel=t.value;render()}});
-function vCourse(){if(D&&D._sgx&&VP.c=='p7'){const g0=pgOf(VP.sec);if(D.xd&&g0){(g0.extra=g0.extra||[]).push({id:uid(),k:D.xd,s:'16:00',e:'17:00'});VP.sess=D.xd;save();toast('✓ جلسه ثبت شد')}D=null}const c=VP.c,p7=c=='p7',sec=p7?(VP.sec||'jam'):'',tb=p7?(sec=='jam'?((VP.tab=='res'||VP.tab=='pl'||VP.tab=='stu')?VP.tab:'res'):'ev'):(VP.tab||'pl'),L=S.st.filter(s=>inC(s,c)&&(!p7||inP7(s)));let h=top(CRS[c].n,fd(L.length)+' دانش‌آموز');
- {const MS={jam:'آزمون جامع',pro:'آزمون پیشرفت تحصیلی ریاضی',mok:'دوره مکمل',pay:'پرداخت'},T7=[['res','📊','نتایج آزمون جامع'],['pl','📚','برنامه مطالعاتی'],['stu','🧑‍🎓','دانش‌آموزان دوره']],T8=[['pl','📚','برنامه مطالعاتی'],['stu','🧑‍🎓','دانش‌آموزان'],['rp','📝','کارنامه'],['gr','📊','گزارش عمومی']],TT=p7?T7:T8;
- h+=`<div class="p7h">`+(p7?p7PerBar()+`<div class="seg">${Object.keys(MS).map(x=>`<button class="${sec==x?'on':''}" data-a="csec:${x}"><span class="si">${x=='pay'?'💰':EVK[x].i}</span><span>${MS[x]}</span></button>`).join('')}</div>`:'')+((!p7||sec=='jam')?`<div class="ut">${TT.map(t=>`<button class="${tb==t[0]?'on':''}" data-a="ctab:${t[0]}"><span class="ti">${t[1]}</span><span>${t[2]}</span></button>`).join('')}</div>`:'')+`</div>`}
+function vCourse(){if(D&&D._sgx&&VP.c=='p7'){const g0=pgOf(VP.sec);if(D.xd&&g0){(g0.extra=g0.extra||[]).push({id:uid(),k:D.xd,s:'16:00',e:'17:00'});VP.sess=D.xd;save();toast('✓ جلسه ثبت شد')}D=null}const c=VP.c,p7=c=='p7',sec=p7?(VP.sec||'jam'):'',tb=p7?(sec=='stu'?'stu':sec=='jam'?((VP.tab=='res'||VP.tab=='pl')?VP.tab:'res'):'ev'):(VP.tab||'pl'),L=S.st.filter(s=>inC(s,c)&&(!p7||inP7(s)));let h=top(CRS[c].n,fd(L.length)+' دانش‌آموز');
+ {const MS={jam:'آزمون جامع',pro:'آزمون پیشرفت تحصیلی ریاضی',mok:'دوره مکمل',stu:'دانش‌آموزان دوره',pay:'پرداخت'},T7=[['res','📊','نتایج آزمون جامع'],['pl','📚','برنامه مطالعاتی']],T8=[['pl','📚','برنامه مطالعاتی'],['stu','🧑‍🎓','دانش‌آموزان'],['rp','📝','کارنامه'],['gr','📊','گزارش عمومی']],TT=p7?T7:T8;
+ h+=`<div class="p7h">`+(p7?p7PerBar()+`<div class="seg">${Object.keys(MS).map(x=>`<button class="${sec==x?'on':''}" data-a="csec:${x}"><span class="si">${x=='pay'?'💰':x=='stu'?'🧑‍🎓':EVK[x].i}</span><span>${MS[x]}</span></button>`).join('')}</div>`:'')+((!p7||sec=='jam')?`<div class="ut">${TT.map(t=>`<button class="${tb==t[0]?'on':''}" data-a="ctab:${t[0]}"><span class="ti">${t[1]}</span><span>${t[2]}</span></button>`).join('')}</div>`:'')+`</div>`}
  if(p7&&sec=='pay')h+=p7PayTab(L);
- else if(p7&&sec!='jam')h+=pgTab(sec,L);
+ else if(p7&&sec!='jam'&&sec!='stu')h+=pgTab(sec,L);
  else if(tb=='res'&&p7)h+=jamResTab(L);
  else if(tb=='pl')h+=gpTab(c);
  else if(tb=='gr')h+=grBody(c);
@@ -918,6 +943,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(k=='op'){open=open==a[1]?null:a[1];return render()}
  if(k=='rtab'){VP.rt=a[1];return render()}
  if(k=='rxZip')return rxZip(a[1]);
+ if(k=='rxAll')return rxAll(a[1]);
  if(k=='rxPortal'){const{k:kk}=rxBatch(gStu());if(!kk)return toast('ابتدا نتایج یک آزمون را ثبت کنید.');PTsel=kk;return portalBuild()}
  if(k=='p7New'){const n=(prompt('نام دوره‌ی جدید را بنویسید:','دوره '+MON[+tdy().split('/')[1]%12]+' ماه')||'').trim();if(!n)return;const o=p7P(),id=uid();o.per.push({id,name:n});o.cur=id;VP.rx='';VP.sess='';VP.ptk='';VP.gid=null;PTlast=null;PTsel=null;save();toast('✓ «'+n+'» ثبت شد؛ دوره‌ی جدید کاملاً خالی است.');return render()}
   if(k=='p7Ren'){const o=p7P(),x=o.per.find(q=>q.id==o.cur),n=(prompt('نام دوره:',x.name)||'').trim();if(!n)return;x.name=n;save();return render()}
