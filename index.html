@@ -413,7 +413,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۰۸';const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۰۹';const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -781,7 +781,7 @@ function jamResTab(L){const rt=VP.rt=='rp'?'rp':'new';let h=`<div class="sbt"><b
 function jamNewTab(L){const B=evBatches('jam',L);
  let h=`<button class="bt" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)" data-a="evGrid:jam:n">➕ ثبت جدید نتایج آزمون جامع</button>`;
  if(!B.length)return h+'<div class="emp">هنوز نتیجه‌ای برای این دوره ثبت نشده است. روی «ثبت جدید نتایج آزمون جامع» بزنید.</div>';
- return h+'<div class="cgrid">'+B.map((b,i)=>`<div class="k"><div class="row"><div style="flex:1"><b>${E(b.title||'آزمون جامع')}</b>${b.code?` <span class="bdg" style="background:#e4edff;color:#1f3a93">${E(b.code)}</span>`:''}<div class="m">${dsh(b.date)} • ${fd(b.n)} از ${fd(L.length)} نفر${b.avg!=null?' • میانگین '+pctF(b.avg):''}</div></div></div><button class="bt s" data-a="evGrid:jam:${i}">✏️ ثبت نتایج</button><button class="bt s r" data-a="evBDel:jam:${i}">🗑</button></div>`).join('')+'</div>'}
+ return h+'<div class="cgrid">'+B.map((b,i)=>`<div class="k"><div class="row"><div style="flex:1"><b>${E(b.title||'آزمون جامع')}</b>${b.code?` <span class="bdg" style="background:#e4edff;color:#1f3a93">${E(b.code)}</span>`:''}<div class="m">${dsh(b.date)} • ${fd(b.n)} از ${fd(L.length)} نفر${b.avg!=null?' • میانگین '+pctF(b.avg):''}</div></div></div><button class="bt s" data-a="evGrid:jam:${i}">✏️ ویرایش</button><button class="bt s r" data-a="evBDel:jam:${i}">🗑</button></div>`).join('')+'</div>'}
 function rxBatch(L){const B=evBatches('jam',L);let k=VP.rx;if(!B.some(b=>b.key==k))k=B.length?B[0].key:'';return{B,k,b:B.find(b=>b.key==k)}}
 const rxRec=(s,k)=>S.ev.find(q=>q.sid==s.id&&q.k=='jam'&&evBK(q)==k&&inEvP(q));
 function ptBox(L,k){const noN=L.filter(s=>nidOf(s).length!=10&&rxRec(s,k));
@@ -1285,7 +1285,7 @@ function evTab(c,L,ek){ek=ek||VP.ek||'jam';let h='<div class="k full" style="pad
  
  const B=evBatches(ek,L);
  if(!B.length)h+='<div class="emp full">هنوز نتیجه‌ای برای «'+EVK[ek].t+'» ساخته نشده است. روی «ثبت نتایج» بزنید.</div>';
- h+=B.map((b,i)=>`<div class="k"><div class="row"><div style="flex:1"><b>${E(b.title||EVK[ek].t)}</b>${b.code?` <span class="bdg" style="background:#e4edff;color:#1f3a93">${E(b.code)}</span>`:''}<div class="m">${dsh(b.date)} • ${fd(b.n)} از ${fd(L.length)} نفر${b.avg!=null?' • میانگین '+(ek=='jam'?pctF(b.avg):f1(b.avg)):''}</div></div></div><button class="bt s" data-a="evGrid:${ek}:${i}">✏️ ثبت نتایج</button><button class="bt s r" data-a="evBDel:${ek}:${i}">🗑</button></div>`).join('');
+ h+=B.map((b,i)=>`<div class="k"><div class="row"><div style="flex:1"><b>${E(b.title||EVK[ek].t)}</b>${b.code?` <span class="bdg" style="background:#e4edff;color:#1f3a93">${E(b.code)}</span>`:''}<div class="m">${dsh(b.date)} • ${fd(b.n)} از ${fd(L.length)} نفر${b.avg!=null?' • میانگین '+(ek=='jam'?pctF(b.avg):f1(b.avg)):''}</div></div></div><button class="bt s" data-a="evGrid:${ek}:${i}">✏️ ویرایش</button><button class="bt s r" data-a="evBDel:${ek}:${i}">🗑</button></div>`).join('');
  h+=(ek=='jam'?ptCard(L):'')+`<details class="k full"><summary style="cursor:pointer;font-weight:700">👤 مشاهده و گزارش جامع به تفکیک دانش‌آموز</summary><div style="margin-top:10px">${evStuList(L)}</div></details>`;
  return h+`<button class="fab" data-a="evGrid:${ek}:n">➕ ثبت نتایج</button>`}
 function evGridBuild(k,key){const L=gStu(),R=key?S.ev.filter(x=>x.k==k&&evBK(x)==key&&inEvP(x)&&L.some(s=>s.id==x.sid)):[],f=R[0],d={_grid:1,_st:(key||k!='jam')?2:1,k,old:key||'',title:f?(f.title||''):'',date:f?f.date:tdy(),code:'',neg:1,subs:EVS.slice(),m:{}};
