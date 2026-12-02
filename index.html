@@ -413,7 +413,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۱۱';const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۱۲';const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -1534,7 +1534,8 @@ function sgStat(g,id){let n=0,p=0,l=0,a=0;const _a=nd(g.cs||''),_b=nd(g.ce||''),
 const perNm=c=>{const v=nd(c||'');if(!okd(v))return'';return'دوره '+MON[+v.split('/')[1]-1]+' ماه'};
 const sgSSAll=g=>{const G=g._real||g,m={};(G.hist||[]).forEach(h=>Object.assign(m,h.ss||{}));return Object.assign(m,G.ss||{})};
 const sgPers=G=>[G].concat((G.hist||[]).map(h=>Object.assign({},G,{label:h.label,cs:h.cs,ce:h.ce,fee:h.fee,sids:h.sids||[],ss:h.ss||{},extra:h.extra||[],dp:h.dp||[],pay:h.pay||{},times:h.times||G.times})));
-const sgPerFor=(G,d)=>{if(!G)return'cur';const a=nd(G.cs||''),b=nd(G.ce||'');if(okd(a)&&okd(b)&&jn(d)>=jn(a)&&jn(d)<=jn(b))return'cur';const h=(G.hist||[]).find(h=>okd(nd(h.cs))&&okd(nd(h.ce))&&jn(d)>=jn(nd(h.cs))&&jn(d)<=jn(nd(h.ce)));return h?h.id:'cur'};
+const sgDefPer=G=>{if(!G)return'cur';const T=tdy(),p=sgPerFor(G,T);if(p!='cur'||inR(G.cs,G.ce))return p;const C=[{id:'cur',cs:G.cs}].concat((G.hist||[]).map(h=>({id:h.id,cs:h.cs}))).filter(x=>okd(nd(x.cs||''))&&jn(nd(x.cs))<=jn(T)).sort((a,b)=>jn(nd(b.cs))-jn(nd(a.cs)));return C.length?C[0].id:'cur'},
+sgPerFor=(G,d)=>{if(!G)return'cur';const a=nd(G.cs||''),b=nd(G.ce||'');if(okd(a)&&okd(b)&&jn(d)>=jn(a)&&jn(d)<=jn(b))return'cur';const h=(G.hist||[]).find(h=>okd(nd(h.cs))&&okd(nd(h.ce))&&jn(d)>=jn(nd(h.cs))&&jn(d)<=jn(nd(h.ce)));return h?h.id:'cur'};
 function sgMig(G){if(G._mig)return;G._mig=1;const H=G.hist||[];if(!H.length)return;const ca=nd(G.cs||''),cb=nd(G.ce||''),inCur=d=>okd(ca)&&okd(cb)&&jn(d)>=jn(ca)&&jn(d)<=jn(cb);
  H.forEach(h=>{if(h.ss)return;h.ss={};h.dp=[];h.extra=[];h.times=clone(G.times||[]);h.pay=h.pay||{}});
  const find=d=>H.find(h=>okd(nd(h.cs))&&okd(nd(h.ce))&&jn(d)>=jn(nd(h.cs))&&jn(d)<=jn(nd(h.ce)));
@@ -1808,7 +1809,7 @@ document.addEventListener('change',e=>{const t=e.target;if(V=='sgv'){if(t.classL
  if(t.dataset&&t.dataset.sgi=='pay'){render()}}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a.split(':'),k=a[0];if(!/^sg[A-Z]/.test(k))return;const g=/^(sgRenew|sgPerEd|sgPerSave|sgPerDel|sgPerTg|sgEdit)$/.test(k)?sgReal(a[1]):sgOf(a[1]),sy=scrollY;
  if(k=='sgNew'){D={_new:1,id:uid(),name:'',grade:'',subj:'',fee:'',cs:'',ce:'',place:'',sids:[],times:[{id:uid(),d:wdi(tdy()),s:'16:00',e:'17:00'}],pay:{},ss:{},extra:[]};return go('sgEdit')}
- if(k=='sgOpen')return go('sgv',{id:a[1],tab:'stu'});
+ if(k=='sgOpen')return go('sgv',{id:a[1],tab:'stu',per:sgDefPer(sgReal(a[1]))});
  if(k=='sgGo')return go('sgv',{id:a[1],tab:'att',sess:a[2],per:sgPerFor(sgReal(a[1]),a[2])});
  if(k=='sgTab'){VP.tab=a[1];VP.sgPs='';return render()}if(k=='sgPs'){VP.sgPs=a[1]||'';render();scrollTo(0,0);return}
   if(k=='sgRenew'&&g){const b=nd(g.ce||''),c=okd(b)?dadd(b,1):tdy(),z=c.split('/').map(Number);D={mode:'renew',label:perNm(c)||perLbl(c),cs:c,ce:z[0]+'/'+z[1]+'/'+mlen(z[0],z[1]),fee:g.fee||'',sids:(g.sids||[]).slice()};return go('sgPerEdit',{id:g.id})}
