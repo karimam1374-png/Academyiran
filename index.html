@@ -413,7 +413,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۲۰',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۲۲',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -1699,6 +1699,7 @@ function sgDescr(g,k,sid){const r=(g.ss||{})[k]||{},p=((r.pf)||{})[sid]||{},m=sg
  if(s.length)o.push(`از نقاط قوت او در این جلسه می‌توان به ${jn2(s)} اشاره کرد.`);if(w.length)o.push(`در مقابل، لازم است روی ${jn2(w)} بیشتر کار شود.`);if(h.length)o.push(`برای جلسه‌ی بعد پیشنهاد می‌شود: ${jn2(h)}.`);
  if(m)o.push(m.pc>=75?'امیدواریم با ادامه‌ی همین مسیر، نتایج بهتری حاصل شود.':'با همکاری خانواده در پیگیری تمرین‌ها در منزل، به‌زودی پیشرفت محسوسی خواهیم داشت.');return o.join(' ')}
 function sgHistHtml(g,k,pts){PCM=true;const prev=pts.filter(q=>jn(q.d)<jn(k)),cur=pts.find(q=>q.d==k);if(!prev.length)return'';
+ return pts.length>1?`<div style="${sgCARD}padding:14px 18px;margin-bottom:16px">${SECH('📈','روند تسلط کلی در جلسات','#7c3aed')}${lineSvg(pts,664,190,'#7c3aed')}</div>`:'';
  const nm=g.pv?'آزمون‌های قبلی':'جلسات قبلی',rows=prev.slice(-6),av0=avgOf(prev.map(q=>q.v)),lp=prev[prev.length-1],
  chip=(l,v,c)=>`<div style="flex:1;min-width:150px;background:#f5f0ff;border:1px solid #e4d9fb;border-radius:14px;padding:7px 10px;text-align:center"><div style="font-size:12.5px;color:#6b5b95">${l}</div><b style="font-size:20px;color:${c}">${v}</b></div>`,
  dl=cur?(d=>{const s=Math.round(d*5);return s==0?['■ ثابت','#475569']:s>0?['▲ '+fd(s)+'٪','#15803d']:['▼ '+fd(-s)+'٪','#b91c1c']})(cur.v-lp.v):null;
