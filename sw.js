@@ -1,4 +1,4 @@
-const C='akademi-iran-v115';
+const C='akademi-iran-v117';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 
 self.addEventListener('install',e=>{
