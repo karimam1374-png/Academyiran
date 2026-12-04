@@ -85,7 +85,9 @@ input[type=range]{padding:0;height:34px;accent-color:var(--a)}
 .ncb{flex:0 0 auto;height:var(--ch);box-sizing:border-box;border:0;border-radius:14px;background:var(--a);color:#fff;font-weight:800;padding:0 14px;font-size:14.5px;box-shadow:0 4px 12px #1d4ed844}
 .nv.sch button{height:var(--ch);box-sizing:border-box;padding:0 6px;border-radius:14px}
 .acs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.acs>div{border-radius:14px;padding:8px 6px;text-align:center;background:var(--soft);border:1.5px solid var(--l)}.acs small{display:block;font-size:12.5px;color:var(--m)}.acs b{display:block;font-size:17px;line-height:1.6}.acs .ok{background:var(--okb)}.acs .rs{background:var(--wnb)}
-.acb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acb .bt{width:auto;margin:0;flex:1 1 auto}.acm{text-align:left;white-space:nowrap}.acm b{display:block}.acm small{color:var(--m);font-size:12px}
+.acb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acb .bt{width:auto;margin:0;flex:1 1 auto}.acm{text-align:left;white-space:nowrap}.acm b{display:block}.acm small{color:var(--m);font-size:12px} .actb{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}.actb button{flex:1 0 auto;border:1.5px solid var(--l);background:var(--c);color:var(--a);border-radius:12px;padding:9px 12px;font-size:14.5px;font-weight:700;white-space:nowrap}.actb button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.acsb{padding:0;overflow:hidden;margin-bottom:12px}.acsr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;cursor:pointer}.acn{font-size:17px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.acmc{display:flex;gap:6px;flex:1 1 180px;min-width:0;overflow-x:auto}.acmo{flex:0 0 auto;background:var(--okb);border-radius:10px;padding:3px 10px;text-align:center}.acmo small{display:block;font-size:11.5px;color:var(--m)}.acmo b{display:block;font-size:14.5px;white-space:nowrap}.acar{margin-inline-start:auto;color:var(--m);font-size:16px}
+.acdt{border-top:1.5px solid var(--l);padding:8px 14px 12px}.acsm{font-size:15px;margin:2px 0 6px}.acmh{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:10px;padding:6px 10px;margin:10px 0 2px;font-size:14px;font-weight:700}
 .dnb{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #cbd5e1;background:#fff;color:#475569;border-radius:999px;padding:1px 9px 1px 4px;font:inherit;font-size:12px;font-weight:700;margin:2px 2px}.dnb i{width:17px;height:17px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff}
 .dnb.on{background:#6b7280;border-color:#6b7280;color:#fff}.dnb.on i{background:#fff;border-color:#fff;color:#6b7280}
 .ss.dn{filter:grayscale(1);opacity:.62}.ss.dn .sl1{text-decoration:line-through;text-decoration-thickness:2px}
@@ -379,7 +381,7 @@ function undo(){flush();if(!UH.length)return toast('مرحله‌ای برای �
  if(inForm&&ST.length)back();else{if(inForm){D=null;dfClear()}try{render()}catch(e){V='home';VP={};ST.length=0;D=null;render()}}
  toast('↶ برگشت انجام شد'+(UH.length?' • '+fd(UH.length)+' مرحله‌ی دیگر':''))}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key=='z'||e.key=='Z')){const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;e.preventDefault();undo()}});
-let svT=0;const save=()=>{try{p7AcSync()}catch(e){}clearTimeout(svT);svT=setTimeout(flush,150)},flush=()=>{clearTimeout(svT);let j;try{j=JSON.stringify(S)}catch(e){return}
+let svT=0;const save=()=>{try{p7AcSync()}catch(e){}try{sgAcSync()}catch(e){}clearTimeout(svT);svT=setTimeout(flush,150)},flush=()=>{clearTimeout(svT);let j;try{j=JSON.stringify(S)}catch(e){return}
  if(j!==UC){const ty=Date.now()-tyT<1200;if(!(ty&&lastTy&&UH.length))UH.push(UC);lastTy=ty;while(UH.length>UMAX)UH.shift();UC=j;uBtnUpd()}
  try{localStorage.setItem(KEY,j)}catch(e){toast('⚠ ذخیره‌سازی ناموفق بود؛ از تنظیمات پشتیبان بگیرید.')}};
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush()});
@@ -417,7 +419,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۲۴',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۲۶',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -471,19 +473,59 @@ function vSlEdit(){const d=D,ph=S.st;return top(d._new?'کلاس جدید':'وی
  <label class="f">هزینه‌ی هر جلسه (تومان) *</label><input inputmode="numeric" data-f="fee" value="${E(mny(d.fee))}" placeholder="مثلاً ۲۰۰٬۰۰۰"><p class="m">وقتی روی کارت جلسه «پایان کلاس» را بزنید، این مبلغ در بخش «حساب» ثبت می‌شود.</p></div>
  <button class="bt" data-a="slSave">💾 ذخیره</button>`}
 /* ----- حساب (حسابداری کلاس‌ها) ----- */
-let acM=0,acO=0;
+let acM=1,acO=0,acT='all',acOs='';
 const moneyN=n=>fd(String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'));
 function acAdd(x,k){const fee=Math.round(+x.fee||0);if(!(fee>0))return;const nm=(x.sids||[]).filter(stOf).map(stN).join('، '),ex=S.ac.find(e=>e.sl==x.id&&(e.od||e.d)==k);
  if(ex){ex.del=0;return}S.ac.push({id:uid(),sl:x.id,d:k,t:x.t||nm||'کلاس',n:nm,fee:fee,got:0,ts:Date.now()})}
-function acRange(){const T=tdy();if(!acM){const k0=dadd(wkStart(T),acO*7),k6=dadd(k0,6);return{a:k0,b:k6,lab:'هفته‌ی '+dsh(k0)+' تا '+dsh(k6)}}
+function acRange(){const T=tdy();if(false){const k0=dadd(wkStart(T),acO*7),k6=dadd(k0,6);return{a:k0,b:k6,lab:'هفته‌ی '+dsh(k0)+' تا '+dsh(k6)}}
  const z=T.split('/').map(Number),ix=z[0]*12+z[1]-1+acO,y=Math.floor(ix/12),m=ix%12+1;return{a:y+'/'+m+'/1',b:y+'/'+m+'/'+mlen(y,m),lab:MON[m-1]+' '+fd(y)}}
 const acList=r=>S.ac.filter(e=>!e.del&&jn(e.d)>=jn(r.a)&&jn(e.d)<=jn(r.b)).sort((x,y)=>jn(y.d)-jn(x.d)||(y.ts||0)-(x.ts||0));
 function acStat(L){const o={tf:0,tg:0,tr:0,by:{}};L.forEach(e=>{const f=+e.fee||0,g=+e.got||0;o.tf+=f;o.tg+=g;o.tr+=Math.max(0,f-g);const k=e.t||'کلاس',b=o.by[k]||(o.by[k]={n:k,c:0,f:0,g:0});b.c++;b.f+=f;b.g+=g});return o}
 const acPaid=e=>{const f=+e.fee||0,g=+e.got||0;return g>=f&&(f>0||g>0)},
  acSt=e=>{const f=+e.fee||0,g=+e.got||0;return acPaid(e)?['✓ دریافت شد','#dcfce7','#15803d']:g>0?['بخشی دریافت شد','#dbeafe','#1d4ed8']:['دریافت نشده','#fef3c7','#b45309']};
 function acHome(){const L=S.ac.filter(e=>!e.del);if(!L.length)return'هزینه و دریافتی کلاس‌ها';const r=acStat(L).tr;return r>0?'مانده‌ی دریافتی: '+moneyN(r)+' تومان':'همه‌ی هزینه‌ها دریافت شده ✓'}
-function vAcc(){const r=acRange(),L=acList(r),st=acStat(L),w=acM?['ماه قبل','این ماه','ماه بعد']:['هفته قبل','این هفته','هفته بعد'];
- let h=top('حساب','حسابداری کلاس‌ها')+`<div class="tabs"><button class="${acM?'':'on'}" data-a="acm:0">هفتگی</button><button class="${acM?'on':''}" data-a="acm:1">ماهانه</button></div><div class="nv"><button data-a="aco:-1">▶ ${w[0]}</button><button data-a="aco:0" class="mid">${w[1]}</button><button data-a="aco:1">${w[2]} ◀</button></div>`;
+
+/* ----- تب‌های حساب: سوابق پرداخت هر دانش‌آموز (خصوصی / نیمه‌خصوصی / پشتیبان هفتم) ----- */
+const AC_TABS=[['all','📊','کلی'],['priv','🧑‍🏫','خصوصی'],['sg','🤝','نیمه‌خصوصی'],['p7','7️⃣','پشتیبان هفتم']];
+function acTabs(){return'<div class="actb">'+AC_TABS.map(t=>`<button class="${acT==t[0]?'on':''}" data-a="acTab:${t[0]}">${t[1]} ${t[2]}</button>`).join('')+'</div>'}
+function acMk(d){const z=String(d||'').split('/').map(Number);return z.length==3&&z[0]&&z[1]?z[0]*100+z[1]:0}
+function acMl(k){return k?MON[(k%100)-1]+' '+fd(Math.floor(k/100)):'بدون تاریخ'}
+function acDl(d){return d&&String(d).split('/').length==3?WD[wdi(d)]+' '+dsh(d):'تاریخ ثبت نشده'}
+function acPD(tab){
+ const R={},add=(sid,r)=>{if(!sid||!stOf(sid))return;(R[sid]=R[sid]||[]).push(r)},
+ nameIds=n=>String(n||'').split(/[،,]/).map(q=>q.trim()).filter(Boolean).map(q=>{const t=S.st.find(z=>z.n==q);return t&&t.id}).filter(Boolean);
+ if(tab=='priv'){
+  S.ac.forEach(e=>{if(e.del||e.p7k||e.sgk)return;const got=Math.round(+e.got||0);if(got<=0)return;
+   const x=e.sl&&S.sl.find(q=>q.id==e.sl);let ids,tk=[];
+   if(x){ids=(x.sids||[]).filter(stOf);const dk=e.od||e.d;tk=ids.filter(i=>(x.pay||{})[wsKey(dk,i)])}else ids=nameIds(e.n);
+   const py=tk.length?tk:ids;if(!py.length)return;const amt=Math.round(got/py.length);
+   py.forEach(i=>add(i,{d:e.d,tm:x&&x.s?fd(x.s)+' تا '+fd(x.e):'',amt,t:e.t||(x&&x.t)||'کلاس',k:x&&x.kind=='grp'?'گروهی':'خصوصی'}))});
+ }
+ if(tab=='sg'){
+  (S.sg||[]).forEach(G=>{[{id:'cur',o:G}].concat((G.hist||[]).map(h=>({id:h.id,o:h}))).forEach(({id,o})=>{
+   const fee=Math.round(+o.fee||0),P=o.pay||{},lb=o.label||perLbl(o.cs)||'',tms=sgTimesTxt({times:o.times||G.times});
+   Object.keys(P).forEach(sid=>{const q=P[sid]||{},paid=Math.round(+q.paid||0)||(fee>0&&q.st=='f'?fee:0),ex=S.ac.find(z=>z.sgk==G.id+'|'+id+'|'+sid);
+    const amt=ex?Math.round(+ex.got||0):paid,d=ex?ex.d:(q.d||'');if(amt<=0)return;
+    add(sid,{d,tm:tms,amt,t:'نیمه‌خصوصی • '+G.name+(lb?' • '+lb:''),k:'نیمه‌خصوصی',per:1})})})});
+ }
+ if(tab=='p7'){
+  const o=p7P();(o.per||[]).forEach(per=>{const fee=Math.round(+per.fee||0),P=per.pay||{};
+   Object.keys(P).forEach(sid=>{const q=P[sid]||{},paid=Math.round(+q.paid||0)||(fee>0&&q.st=='f'?fee:0),ex=S.ac.find(z=>z.p7k==per.id+'|'+sid);
+    const amt=ex?Math.round(+ex.got||0):paid,d=ex?ex.d:(q.d||'');if(amt<=0)return;
+    add(sid,{d,tm:'',amt,t:'پشتیبان هفتم • '+per.name,k:'پشتیبان هفتم',per:1})})});
+ }
+ return R}
+function vAcT(){
+ const R=acPD(acT),ids=Object.keys(R);let tot=0,cnt=0;ids.forEach(i=>R[i].forEach(r=>{tot+=r.amt;cnt++}));
+ let h=top('حساب','حسابداری کلاس‌ها')+acTabs();
+ h+=`<div class="k"><h3>${acT=='priv'?'🧑‍🏫 کلاس‌های خصوصی':acT=='sg'?'🤝 کلاس‌های نیمه‌خصوصی':'7️⃣ پشتیبان هفتم'}</h3><div class="acs"><div class="ok"><small>جمع دریافتی</small><b>${moneyN(tot)}</b></div><div><small>دانش‌آموز</small><b>${fd(ids.length)}</b></div><div><small>پرداخت ثبت‌شده</small><b>${fd(cnt)}</b></div></div><p class="m" style="margin:0">مبلغ‌ها به تومان • روی هر دانش‌آموز بزنید تا ریز پرداخت‌هایش را ببینید.</p></div>`;
+ if(!ids.length)return h+'<div class="emp">هنوز پرداختی در این بخش ثبت نشده است. '+(acT=='priv'?'در کارت هر جلسه تیک «پرداخت» را بزنید یا هزینه را در «حساب» ثبت کنید.':acT=='sg'?'در بخش گروه‌های نیمه‌خصوصی، وضعیت پرداخت دانش‌آموز را ثبت کنید.':'در بخش «پرداخت» دوره‌ی پشتیبان هفتم، پرداخت دانش‌آموز را ثبت کنید.')+'</div>';
+ const L=ids.map(i=>{const rs=R[i].slice().sort((a,b)=>jn(b.d||'0/0/0')-jn(a.d||'0/0/0')),mo={};let t=0;rs.forEach(r=>{const k=acMk(r.d);(mo[k]=mo[k]||{k,t:0,L:[]});mo[k].t+=r.amt;mo[k].L.push(r);t+=r.amt});return{id:i,s:stOf(i),rs,t,mo:Object.values(mo).sort((a,b)=>b.k-a.k)}}).sort((a,b)=>String(a.s.n).localeCompare(String(b.s.n),'fa'));
+ return h+L.map(o=>{const key=acT+':'+o.id,op=acOs==key;
+  return`<div class="k acsb${op?' op':''}"><div class="acsr" data-a="acSt:${acT}:${o.id}">${av(o.s,46)}<b class="acn">${E(o.s.n)}</b><div class="acmc">${o.mo.map(m=>`<span class="acmo"><small>${acMl(m.k)}</small><b>${moneyN(m.t)}</b></span>`).join('')}</div><span class="acar">${op?'▴':'▾'}</span></div>`+
+  (op?`<div class="acdt"><div class="acsm">جمع کل پرداختی: <b>${moneyN(o.t)}</b> تومان • ${fd(o.rs.length)} پرداخت</div>`+o.mo.map(m=>`<div class="acmh"><span>${acMl(m.k)}</span><b>${moneyN(m.t)} تومان</b></div>`+m.L.map(r=>`<div class="ln"><div class="x"><b>${E(acDl(r.d))}</b><div class="m">${r.tm?(r.per?'🕒 ':'🕒 ساعت ')+E(r.tm)+' • ':''}${E(r.t)}${r.k=='گروهی'?' • گروهی':''}</div></div><div class="acm"><b>${moneyN(r.amt)}</b><small>تومان</small></div></div>`).join('')).join('')+'</div>':'')+'</div>'}).join('')}
+function vAcc(){if(acT!='all')return vAcT();const r=acRange(),L=acList(r),st=acStat(L),w=acM?['ماه قبل','این ماه','ماه بعد']:['هفته قبل','این هفته','هفته بعد'];
+ let h=top('حساب','حسابداری کلاس‌ها')+acTabs()+`<div class="nv"><button data-a="aco:-1">▶ ${w[0]}</button><button data-a="aco:0" class="mid">${w[1]}</button><button data-a="aco:1">${w[2]} ◀</button></div>`;
  h+=`<div class="k"><h3>${E(r.lab)}</h3><div class="acs"><div><small>جمع هزینه‌ی کلاس‌ها</small><b>${moneyN(st.tf)}</b></div><div class="ok"><small>دریافت‌شده</small><b>${moneyN(st.tg)}</b></div><div class="rs"><small>مانده</small><b>${moneyN(st.tr)}</b></div></div><p class="m" style="margin:0">${fd(L.length)} جلسه • مبلغ‌ها به تومان</p><div class="acb"><button class="bt s" data-a="acImg">🖼 عکس گزارش مالی</button><button class="bt g s" data-a="acCp">📋 کپی گزارش</button><button class="bt g s" data-a="acNew">➕ ثبت دستی</button></div></div>`;
  const bs=Object.values(st.by);
  if(bs.length>1)h+=`<div class="k"><h3>به تفکیک کلاس</h3>${bs.map(b=>`<div class="ln"><div class="x"><b>${E(b.n)}</b><div class="m">${fd(b.c)} جلسه</div></div><div class="acm"><b>${moneyN(b.f)}</b><small>دریافتی ${moneyN(b.g)}</small></div></div>`).join('')}</div>`;
@@ -792,6 +834,18 @@ function p7AcSync(){let ch=0;const o=p7P(),acx=o.acx=o.acx||{};
   if(!e){S.ac.push({id:uid(),p7k:key,d:q.d||tdy(),t:'پشتیبان هفتم • '+per.name,n:s.n,fee:fee>0?Math.max(fee,paid):paid,got:paid,note:'',man:1,lp:sig,ts:Date.now()});ch=1}
   else if(e.lp!=sig){e.fee=fee>0?Math.max(fee,paid):paid;e.got=paid;e.lp=sig;e.t='پشتیبان هفتم • '+per.name;e.n=s.n;ch=1}})});
  return ch}
+/* ===== انتقال مبالغ دریافتی پرداخت نیمه‌خصوصی به «حساب» ===== */
+function sgAcSync(){let ch=0;const acx=S.sgacx=S.sgacx||{};
+ (S.sg||[]).forEach(G=>{const pers=[{id:'cur',o:G}].concat((G.hist||[]).map(h=>({id:h.id,o:h})));
+  pers.forEach(({id,o})=>{const fee=Math.round(+o.fee||0),P=o.pay||{},lb=o.label||perLbl(o.cs)||'';
+   Object.keys(P).forEach(sid=>{const s=stOf(sid);if(!s)return;const q=P[sid]||{},paid=Math.round(+q.paid||0)||(fee>0&&q.st=='f'?fee:0),key=G.id+'|'+id+'|'+sid,sig=paid+':'+fee+':'+G.name+':'+lb,e=S.ac.find(x=>x.sgk==key);
+    if(paid<=0){if(e){S.ac=S.ac.filter(x=>x!==e);ch=1}delete acx[key];if(q.d)delete q.d;return}
+    if(!q.d)q.d=tdy();
+    if(acx[key]!=null){if(acx[key]==sig)return;delete acx[key]}
+    const ttl='نیمه‌خصوصی • '+G.name+(lb?' • '+lb:''),f2=fee>0?Math.max(fee,paid):paid;
+    if(!e){S.ac.push({id:uid(),sgk:key,d:q.d,t:ttl,n:s.n,fee:f2,got:paid,note:'',man:1,lp:sig,ts:Date.now()});ch=1}
+    else if(e.lp!=sig){e.fee=f2;e.got=paid;e.lp=sig;e.t=ttl;e.n=s.n;ch=1}})})});
+ return ch}
 function p7PayTab(L){const fee=p7Fee();let tot=fee*L.length,got=0;L.forEach(s=>{const p=p7PayOf(s.id);got+=fee>0&&p.st=='f'&&!p.paid?fee:p.paid});
  const nf=L.filter(s=>p7PayOf(s.id).st=='f').length,np=L.filter(s=>p7PayOf(s.id).st=='p').length,nu=L.length-nf-np;
  return`<div class="k"><h3>💰 پرداخت هزینه‌ی ${E(p7Nm())}</h3><label class="f" style="margin-top:0">هزینه‌ی دوره برای هر نفر (تومان)</label><input inputmode="numeric" data-p7fee="1" value="${fee?mny(fee):''}" placeholder="مثلاً ۲٬۵۰۰٬۰۰۰"><p class="m" style="margin:6px 0 0">💡 مبلغ دریافتی هر دانش‌آموز خودکار در «حساب» (منوی اصلی) ثبت می‌شود.</p><div class="acs"><div><small>جمع هزینه</small><b>${moneyN(tot)}</b></div><div><small>دریافت‌شده</small><b style="color:var(--ok)">${moneyN(got)}</b></div><div><small>مانده</small><b style="color:var(--bd)">${moneyN(Math.max(0,tot-got))}</b></div></div>${L.length?`<div class="m">${fd(nf)} نفر کامل • ${fd(np)} نفر بخشی • ${fd(nu)} نفر پرداخت‌نشده</div>`:''}</div>`+
@@ -1018,15 +1072,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(isDn){if(!hasPay&&ex&&(+ex.got||0)>0&&!confirm('برای این جلسه مبلغ دریافتی ثبت شده است. با برگشت، این مورد از حساب هم حذف شود؟'))return;delete x.dn[dk];if(hasPay&&ex)ex.pyOnly=1;else S.ac=S.ac.filter(e=>!(e.sl==x.id&&(e.od||e.d)==dk))}
   else{x.dn[dk]=1;acAdd(x,dk);const e2=S.ac.find(e=>e.sl==x.id&&(e.od||e.d)==dk);if(e2)delete e2.pyOnly}
   save();return render()}
- if(k=='acm'){acM=+a[1];acO=0;return render()}
- if(k=='aco'){acO=a[1]=='0'?0:acO+(+a[1]);return render()}
+ if(k=='acm'){acM=1;acO=0;return render()}
+ if(k=='acTab'){acT=a[1];acOs='';render();scrollTo(0,0);return}  if(k=='acSt'){const kk=a[1]+':'+a[2];acOs=acOs==kk?'':kk;const y=scrollY;render();scrollTo(0,y);return}  if(k=='aco'){acO=a[1]=='0'?0:acO+(+a[1]);return render()}
  if(k=='acPay'){const e=S.ac.find(q=>q.id==a[1]);if(e){e.got=Math.round(+e.fee||0);save()}return render()}
  if(k=='acUn'){const e=S.ac.find(q=>q.id==a[1]);if(e){e.got=0;save()}return render()}
  if(k=='acNew'){D={_new:1,id:uid(),sl:'',d:tdy(),t:'',n:'',fee:'',got:'',note:'',man:1,ts:Date.now()};return go('acEdit')}
  if(k=='acEdit'){D=clone(S.ac.find(q=>q.id==a[1]));return go('acEdit')}
  if(k=='acSave'){D.fee=Math.round(parseFloat(nd(D.fee))||0);D.got=Math.round(parseFloat(nd(D.got))||0);D.d=nd(D.d);if(!(D.t||'').trim())return toast('عنوان را بنویسید.');if(!okd(D.d))return toast('تاریخ را از تقویم انتخاب کنید.');
   const o=S.ac.find(x=>x.id==D.id);if(o&&o.sl&&o.d!=D.d&&!D.od)D.od=o.d;delete D._new;const i=S.ac.findIndex(x=>x.id==D.id);if(i>=0)S.ac[i]=D;else S.ac.push(D);save();D=null;toast('✓ ذخیره شد');return back()}
- if(k=='acDel'){if(!confirm('این مورد از حساب حذف شود؟'))return;const e=S.ac.find(q=>q.id==a[1]);if(e){if(e.p7k){const o=p7P();(o.acx=o.acx||{})[e.p7k]=e.lp||''}S.ac=S.ac.filter(q=>q.id!=e.id);const x=e.sl&&S.sl.find(q=>q.id==e.sl);if(x&&x.dn)delete x.dn[e.od||e.d];save()}D=null;return back()}
+ if(k=='acDel'){if(!confirm('این مورد از حساب حذف شود؟'))return;const e=S.ac.find(q=>q.id==a[1]);if(e){if(e.p7k){const o=p7P();(o.acx=o.acx||{})[e.p7k]=e.lp||''}if(e.sgk){S.sgacx=S.sgacx||{};S.sgacx[e.sgk]=e.lp||''}S.ac=S.ac.filter(q=>q.id!=e.id);const x=e.sl&&S.sl.find(q=>q.id==e.sl);if(x&&x.dn)delete x.dn[e.od||e.d];save()}D=null;return back()}
  if(k=='acImg')return acImg();
  if(k=='acCp')return acCp();
  if(k=='pvPay'){VP=VP||{};VP.pay=VP.pay==a[1]?'':a[1];return render()}
@@ -1733,7 +1787,7 @@ async function sgPqIn(inp){const g=sgOf(inp.dataset.g),k=inp.dataset.k,sid=inp.d
  for(let i=0;i<fs.length;i++){toast('در حال افزودن تصویر '+fd(i+1)+' از '+fd(fs.length)+'…');try{const u=await pqFile(fs[i]),id=uid();await pqPut(id,u);p.pq.push(id);ok++}catch(e){bad++}}
  save();if(V=='sgv'||V=='course'){const y=scrollY;render();scrollTo(0,y)}toast(bad?(ok?'✓ '+fd(ok)+' تصویر اضافه شد؛ '+fd(bad)+' تصویر ذخیره نشد.':'تصویر خوانده یا ذخیره نشد. دوباره تلاش کنید.'):'✓ '+fd(ok)+' تصویر اضافه شد')}
 function sgTabPay(g){const ids=(g.sids||[]).filter(stOf),fee=sgFee(g);let tot=fee*ids.length,got=0;ids.forEach(i=>{const p=sgPay(g,i);got+=fee>0&&p.st=='f'&&!p.paid?fee:p.paid});
- return`<div class="k"><h3>💰 پرداخت هزینه‌ی دوره</h3><p class="m">هزینه‌ی دوره برای هر نفر: <b>${fee?moneyN(fee)+' تومان':'ثبت نشده (در «مشخصات» وارد کنید)'}</b></p><div class="acs"><div><small>جمع هزینه</small><b>${moneyN(tot)}</b></div><div><small>دریافت‌شده</small><b style="color:var(--ok)">${moneyN(got)}</b></div><div><small>مانده</small><b style="color:var(--bd)">${moneyN(Math.max(0,tot-got))}</b></div></div></div>`+
+ return`<div class="k"><h3>💰 پرداخت هزینه‌ی دوره</h3><p class="m">هزینه‌ی دوره برای هر نفر: <b>${fee?moneyN(fee)+' تومان':'ثبت نشده (در «مشخصات» وارد کنید)'}</b></p><p class="m" style="margin:0 0 6px">💡 مبلغ دریافتی هر دانش‌آموز خودکار در «حساب» (منوی اصلی) ثبت می‌شود.</p><div class="acs"><div><small>جمع هزینه</small><b>${moneyN(tot)}</b></div><div><small>دریافت‌شده</small><b style="color:var(--ok)">${moneyN(got)}</b></div><div><small>مانده</small><b style="color:var(--bd)">${moneyN(Math.max(0,tot-got))}</b></div></div></div>`+
  (ids.length?`<div class="sgpg">`+ids.map(i=>{const p=sgPay(g,i),m=SGPS[p.st],rem=fee&&p.paid?Math.max(0,fee-p.paid):0;return`<div class="sgpc"><div class="sgpc-h">${av(stOf(i),38)}<div class="sgpc-n"><b>${E(stN(i))}</b><span class="bdg n" style="background:${m.b};color:${m.c}">${m.t}</span></div></div><div class="sgpc-c">${['f','p','u'].map(v=>`<button class="chip ${p.st==v?'on':''}" data-a="sgPaySt:${g.id}:${i}:${v}">${v=='f'?'✓ کامل':v=='p'?'◐ بخشی':'✗ هیچ'}</button>`).join('')}</div><input inputmode="numeric" data-sgi="pay" data-g="${g.id}" data-s="${i}" value="${p.paid?mny(p.paid):''}" placeholder="مبلغ دریافتی (تومان)">${rem?`<div class="m" style="font-size:12.5px;margin-top:4px">مانده: ${moneyN(rem)}</div>`:''}${mvrB('mvrSg:'+g.id+':'+i)}</div>`}).join('')+`</div>`:'<div class="emp">ابتدا دانش‌آموزی ثبت‌نام کنید.</div>')}
 function sgTabInfo(g){return`<div class="k" style="border-right:6px solid #15803d"><h3>ℹ️ مشخصات دوره</h3><div class="ln"><div class="x"><b>نام</b></div><span>${E(g.name)}</span></div><div class="ln"><div class="x"><b>پایه و درس</b></div><span>${[g.grade,g.subj].filter(Boolean).map(E).join(' • ')||'—'}</span></div><div class="ln"><div class="x"><b>زمان جلسات</b></div><span>${E(sgTimesTxt(g))||'—'}</span></div><div class="ln"><div class="x"><b>دوره</b></div><span>${sgPeriod(g)}</span></div><div class="ln"><div class="x"><b>هزینه‌ی هر نفر</b></div><span>${sgFee(g)?moneyN(sgFee(g))+' تومان':'—'}</span></div><div class="ln"><div class="x"><b>مکان</b></div><span>${E(g.place||'—')}</span></div></div><button class="bt" data-a="sgEdit:${g.id}">✏️ ویرایش مشخصات و زمان جلسات</button>`}
 function vSgv(){{const G0=sgReal(VP.id);if(G0)sgMig(G0)}if(D&&D._sgx){const g0=sgOf(VP.id);if(D.xd&&g0){const s0=(g0.times||[])[0]||{s:'16:00',e:'17:00'};(g0.extra=g0.extra||[]).push({id:uid(),k:D.xd,s:s0.s,e:s0.e});VP.sess=D.xd;save();toast('✓ جلسه‌ی اضافه ثبت شد؛ ساعت آن را اگر لازم است در «مشخصات» تنظیم کنید.')}D=null}
@@ -2014,7 +2068,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id!='ntSel'||!D||V!
  dfSave();render()});
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-history.replaceState({},'');try{const dr=JSON.parse(localStorage.getItem(DK)||'null');if(dr&&dr.D&&DFORMS.includes(dr.V)){V=dr.V;VP=dr.VP||{};D=dr.D;setTimeout(()=>toast('پیش‌نویس ذخیره‌نشده‌ی شما بازیابی شد'),400)}}catch(e){}try{if(p7AcSync())flush()}catch(e){}render();
+history.replaceState({},'');try{const dr=JSON.parse(localStorage.getItem(DK)||'null');if(dr&&dr.D&&DFORMS.includes(dr.V)){V=dr.V;VP=dr.VP||{};D=dr.D;setTimeout(()=>toast('پیش‌نویس ذخیره‌نشده‌ی شما بازیابی شد'),400)}}catch(e){}try{if(p7AcSync()|sgAcSync())flush()}catch(e){}render();
 window.__ak={portalBuild,ptLast:()=>PTlast,newEv,evExams,gpPlanCap,gpRepHtml,gpPlanHtml,gpRpBlock,gpForRp,grHtml,grData,grBody,planImgHtml,repHtml,imgPage,S:()=>S,go,render,rpHtml,plHtml,htmlImg,tdy,dadd,wdi,sessOn};
 })();
 </script>
