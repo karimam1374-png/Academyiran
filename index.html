@@ -419,7 +419,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۲۶',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۲۷',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -1602,12 +1602,12 @@ async function blobToPdf(blob){const buf=new Uint8Array(await blob.arrayBuffer()
  const x=len;let t='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)t+=String(off[i]).padStart(10,'0')+' 00000 n \n';
  push(t+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
 function showImg(blob,name,cap,onSent,st){if(!blob)return;let f,url,cur;
- const mkF=b=>{cur=b;if(url)URL.revokeObjectURL(url);f=new File([b],name,{type:'image/jpeg'});url=URL.createObjectURL(b)};mkF(blob);
+ const IM=V=='course'&&VP&&VP.c=='p7';const mkF=b=>{cur=b;if(url)URL.revokeObjectURL(url);f=new File([b],name,{type:'image/jpeg'});url=URL.createObjectURL(b)};mkF(blob);
  const o=$('#ov');o.className='on';
- o.innerHTML=`<div class="im"><img id="oim" src="${url}" alt=""></div><div class="bar"><p class="m" id="om" style="text-align:center;margin:0 0 6px">گزارش را ببینید؛ سپس «ارسال» را بزنید و چت ایتا را انتخاب کنید. فایل PDF ارسال می‌شود.</p><button class="bt" id="osd" style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);font-weight:800">📤 ارسال</button><button class="bt r" id="ox">✕ بستن</button></div>`;
+ o.innerHTML=`<div class="im"><img id="oim" src="${url}" alt=""></div><div class="bar"><p class="m" id="om" style="text-align:center;margin:0 0 6px">گزارش را ببینید؛ سپس «ارسال» را بزنید و چت ایتا را انتخاب کنید. ${IM?'عکس با کیفیت بسیار بالا همراه کپشن ارسال می‌شود.':'فایل PDF ارسال می‌شود.'}</p><button class="bt" id="osd" style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);font-weight:800">📤 ارسال</button><button class="bt r" id="ox">✕ بستن</button></div>`;
  const m=$('#om'),close=()=>{o.className='';o.innerHTML='';if(url)URL.revokeObjectURL(url)};$('#ox').onclick=close;
  const pdfF=async()=>new File([await blobToPdf(cur)],name.replace(/\.\w+$/,'')+'.pdf',{type:'application/pdf'});
- $('#osd').onclick=async()=>{m.textContent='در حال ساخت PDF…';let p;try{p=await pdfF()}catch(e){m.textContent='ساخت PDF ناموفق بود.';return}
+ $('#osd').onclick=async()=>{if(IM){try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:cap||''});if(onSent)onSent();m.textContent='✓ ارسال شد';return}}catch(e){if(e&&e.name=='AbortError'){m.textContent='ارسال لغو شد.';return}}if(cap)try{await navigator.clipboard.writeText(cap)}catch(e){}const u2=st&&st.eitaa?sgqUrl(st.eitaa):'';dlFile(f);if(onSent)onSent();if(u2){m.textContent='عکس ذخیره و کپشن کپی شد. چت ایتا باز می‌شود؛ عکس را پیوست و کپشن را Paste کنید.';setTimeout(()=>sgqLink(u2),700)}else m.textContent='ارسال مستقیم در این مرورگر ممکن نیست؛ عکس ذخیره و کپشن کپی شد. ایتا را باز کنید، عکس را بفرستید و کپشن را Paste کنید.';return}m.textContent='در حال ساخت PDF…';let p;try{p=await pdfF()}catch(e){m.textContent='ساخت PDF ناموفق بود.';return}
   try{if(navigator.canShare&&navigator.canShare({files:[p]})){await navigator.share({files:[p],text:cap||''});if(onSent)onSent();m.textContent='✓ ارسال شد';return}}catch(e){if(e&&e.name=='AbortError'){m.textContent='ارسال لغو شد.';return}}
   if(cap)try{await navigator.clipboard.writeText(cap)}catch(e){}
   const u=st&&st.eitaa?sgqUrl(st.eitaa):'';dlFile(p);if(onSent)onSent();
