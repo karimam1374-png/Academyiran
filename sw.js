@@ -1,4 +1,4 @@
-const C='akademi-iran-v133';
+const C='akademi-iran-v135';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 
 self.addEventListener('install',e=>{
@@ -17,7 +17,7 @@ self.addEventListener('activate',e=>{
   );
 });
 
-// کش‌اول: همیشه بدون اینترنت باز می‌شود؛ با اینترنت، نسخه‌ی جدید در پس‌زمینه ذخیره می‌شود.
+// cache-first: opens offline; with internet the new version is cached in background.
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   e.respondWith(

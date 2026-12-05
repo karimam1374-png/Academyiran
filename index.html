@@ -419,7 +419,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۳۳',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۳۵',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -1603,7 +1603,7 @@ async function blobToPdf(blob){const buf=new Uint8Array(await blob.arrayBuffer()
  const x=len;let t='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)t+=String(off[i]).padStart(10,'0')+' 00000 n \n';
  push(t+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
 function showImg(blob,name,cap,onSent,st){if(!blob)return;let f,url,cur;
- const IM=(V=='course'&&VP&&VP.c=='p7')||V=='sg'||V=='sgv';const mkF=b=>{cur=b;if(url)URL.revokeObjectURL(url);f=new File([b],name,{type:'image/jpeg'});url=URL.createObjectURL(b)};mkF(blob);
+ const IM=!!window.IMF||(V=='course'&&VP&&VP.c=='p7'&&(VP.sec||'jam')=='jam'&&VP.tab=='pl')||(V=='sgv'&&VP.tab=='dp');window.IMF=0;const mkF=b=>{cur=b;if(url)URL.revokeObjectURL(url);f=new File([b],name,{type:'image/jpeg'});url=URL.createObjectURL(b)};mkF(blob);
  const o=$('#ov');o.className='on';
  o.innerHTML=`<div class="im"><img id="oim" src="${url}" alt=""></div><div class="bar"><p class="m" id="om" style="text-align:center;margin:0 0 6px">گزارش را ببینید؛ سپس «ارسال» را بزنید و چت ایتا را انتخاب کنید. ${IM?'عکس با کیفیت بسیار بالا همراه کپشن ارسال می‌شود.':'فایل PDF ارسال می‌شود.'}</p><button class="bt" id="osd" style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);font-weight:800">📤 ارسال</button><button class="bt r" id="ox">✕ بستن</button></div>`;
  const m=$('#om'),close=()=>{o.className='';o.innerHTML='';if(url)URL.revokeObjectURL(url)};$('#ox').onclick=close;
@@ -1745,7 +1745,7 @@ function sgAttRepHtml(g){const L=sgSessions(g).filter(x=>sgHeldK(g,x.k)),ids=(g.
  `<div style="margin-top:10px;font-size:12.5px;color:#64748b;text-align:center">✓ حاضر &nbsp; ⏰ تأخیر (حاضر) &nbsp; ✗ غایب</div><div style="margin-top:12px;text-align:center;font-size:14px;color:#334155;border-top:2px dashed #ddd6fe;padding-top:10px">🏫 ${E(S.info.brand)} • ${E(SL1)}<br>👨🏻\u200d🏫 ${E(S.info.teacher)} • ${E(SL2)}</div></div>`;
  return{html,W}}
 function sgAttCap(g){return['📋 گزارش حضور و غیاب','👥 '+g.name+' (دوره نیمه‌خصوصی)','📆 '+sgPeriod(g),'','👨🏻\u200d🏫'+S.info.teacher,SL2,'','🏫'+S.info.brand,SL1].join('\n')}
-async function sgAttImg(g){const r=sgAttRepHtml(g);if(!r)return toast('هنوز حضور و غیابی ثبت نشده است؛ ابتدا دانش‌آموزان حاضر را تیک بزنید.');const b=await mk(()=>htmlImg(r.html,r.W));if(b)showImg(b,'hozur-'+String(g.name).replace(/\s+/g,'-')+'.jpg',sgAttCap(g),null,{},null,true)}
+async function sgAttImg(g){const r=sgAttRepHtml(g);if(!r)return toast('هنوز حضور و غیابی ثبت نشده است؛ ابتدا دانش‌آموزان حاضر را تیک بزنید.');const b=await mk(()=>htmlImg(r.html,r.W));if(b){window.IMF=1;showImg(b,'hozur-'+String(g.name).replace(/\s+/g,'-')+'.jpg',sgAttCap(g),null,{},null,true)}}
 const sgPqTried=new Set();
 function sgPqIds(){const o=[];S.sg.concat(S.pg||[]).reduce((a,g)=>a.concat([g],g.hist||[]),[]).forEach(g=>Object.keys(g.ss||{}).forEach(k=>{Object.keys((g.ss[k].pf)||{}).forEach(i=>((g.ss[k].pf[i]||{}).pq||[]).forEach(x=>o.push(x)));((g.ss[k].gen||{}).pq||[]).forEach(x=>o.push(x))}));return o}
 const sgLV=sc=>{const l=LV(sc);return l.c=='#1d4ed8'?{t:l.t,c:'#7c3aed',b:'#ede9fe'}:l.c=='#0e7490'?{t:l.t,c:'#c026d3',b:'#fae8ff'}:l};
@@ -1871,19 +1871,19 @@ async function dpRepImg(gid,pid,day){const g=sgOf(gid),p=g&&dpOf(g,pid);if(!p)re
 
 /* ===== ارسال یکجا‌ی گزارش عملکرد به آیدی ایتا/بله ===== */
 const SGQK=KEY+'.sgq',SGQL={w:'در انتظار',r:'آماده',o:'منتظر تأیید',d:'✓ ارسال شد',s:'رد شد',n:'بدون آیدی',e:'خطا'};
-const SGQZ=1.3,sgqF=q=>q&&q.cur?q.cur.img:null;
+const SGQZ=1.3,sgqF=q=>q&&q.cur?(q.fmt=='pdf'?q.cur.pdf:q.cur.img):null,sgqFl=q=>q&&q.fmt=='pdf'?'PDF':'عکس';
 let SGQ=null;
 function sgqUrl(v){v=String(v||'').trim();if(!v)return'';if(/^https:\/\/[^\s]+$/i.test(v))return v;const id=v.replace(/^@/,'').replace(/\s+/g,'');if(!/^[A-Za-z0-9_.]{3,64}$/.test(id))return'';return'https://eitaa.com/'+encodeURIComponent(id)}
 function sgqLink(u){if(!u)return;try{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()}catch(e){}}
 function sgqSave(){const q=SGQ;if(!q)return;try{localStorage.setItem(SGQK,JSON.stringify({gid:q.gid,k:q.k,ids:q.ids,st:q.st,i:q.i,t:Date.now()}))}catch(e){}}
 function sgqLoad(gid,k){try{const v=JSON.parse(localStorage.getItem(SGQK)||'null');if(!v||v.gid!=gid||v.k!=k||Date.now()-v.t>12*36e5||!Array.isArray(v.ids))return null;const ids=v.ids.filter(stOf);if(!ids.some(i=>!/^[dsn]$/.test((v.st||{})[i]||'w')))return null;return{ids,st:v.st||{},i:v.i}}catch(e){return null}}
 function sgqBox(g,k,ids){const ni=ids.filter(i=>sgqUrl((stOf(i)||{}).eitaa)).length,sv=sgqLoad(g.id,k),dn=sv?sv.ids.filter(i=>sv.st[i]=='d').length:0;
- return`<div class="sgk" style="margin-top:8px"><h3>📨 ارسال گزارش عملکرد برای همه (ایتا)</h3><p class="m" style="margin:0">${fd(ni)} نفر از ${fd(ids.length)} نفر آیدی ثبت‌شده دارند${ni<ids.length?' (آیدی بقیه را در تب «دانش‌آموزان» وارد کنید)':''}. برنامه برای هر نفر به‌نوبت گزارش را به‌صورت عکس با کیفیت بالا می‌سازد و با اشتراک‌گذاری گوشی یا باز کردن چت ایتا آماده‌ی ارسال می‌کند؛ کپشن هم کپی می‌شود. ایتا اجازه‌ی ارسال کاملاً بی‌دخالت از داخل برنامه را نمی‌دهد.</p><div class="acb"><button class="bt" style="background:#6d28d9" data-a="sgSendAll:${g.id}:${k}">📨 شروع ارسال یکجا</button>${sv?`<button class="bt s g" data-a="sgSendResume:${g.id}:${k}">▶ ادامه‌ی ارسال قبلی (${fd(dn)} از ${fd(sv.ids.length)})</button>`:''}</div></div>`}
+ return`<div class="sgk" style="margin-top:8px"><h3>📨 ارسال گزارش عملکرد برای همه (ایتا)</h3><p class="m" style="margin:0">${fd(ni)} نفر از ${fd(ids.length)} نفر آیدی ثبت‌شده دارند${ni<ids.length?' (آیدی بقیه را در تب «دانش‌آموزان» وارد کنید)':''}. برنامه برای هر نفر به‌نوبت گزارش را به‌صورت PDF می‌سازد و با اشتراک‌گذاری گوشی یا باز کردن چت ایتا آماده‌ی ارسال می‌کند؛ کپشن هم کپی می‌شود. ایتا اجازه‌ی ارسال کاملاً بی‌دخالت از داخل برنامه را نمی‌دهد.</p><div class="acb"><button class="bt" style="background:#6d28d9" data-a="sgSendAll:${g.id}:${k}">📨 شروع ارسال یکجا</button>${sv?`<button class="bt s g" data-a="sgSendResume:${g.id}:${k}">▶ ادامه‌ی ارسال قبلی (${fd(dn)} از ${fd(sv.ids.length)})</button>`:''}</div></div>`}
 const EVQ_T={jam:'کارنامه آزمون جامع',pro:'گزارش ارزشیابی تشریحی (آزمون پیشرفت تحصیلی ریاضی)',mok:'گزارش دوره مکمل'},sgqEk=q=>q&&String(q.gid).startsWith('__ev:')?String(q.gid).slice(5):'',evqRec=(q,sid)=>S.ev.find(x=>x.sid==sid&&x.k==sgqEk(q)&&inEvP(x)&&evBK(x)==q.k);
 async function sgqBuildEv(q,sid,ek){const r=evqRec(q,sid);if(!r)throw new Error('norec');const fn=ek=='jam'?jamHtml:ek=='pro'?proHtml:mokHtml;
  const b=await Promise.race([htmlImg(fn(r),760),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),30000))]);if(!b)throw new Error('empty');return b}
 function evqBox(d){const L=gStu(),ni=L.filter(s=>sgqUrl(s.eitaa)).length,sv=d.old?sgqLoad('__ev:'+d.k,d.old):null,dn=sv?sv.ids.filter(i=>sv.st[i]=='d').length:0;
- return`<div class="k"><b>📨 ارسال گزارش برای همه (ایتا)</b><div class="m" style="margin:4px 0 8px">${fd(ni)} نفر از ${fd(L.length)} نفر آیدی ایتا ثبت‌شده دارند. نتایج ذخیره می‌شود و برای هر دانش‌آموز به‌نوبت عکس با کیفیت بالا ساخته می‌شود؛ با «ارسال» کپشن کپی و چت ایتای او باز می‌شود. دکمه‌ی 🖼 هر ردیف برای ارسال تکی است. (ردیف‌های خالی ارسال نمی‌شوند.)</div><div class="acb"><button class="bt" data-a="evqSend">📨 شروع ارسال یکجا</button>${sv?`<button class="bt s g" data-a="evqResume">▶ ادامه‌ی ارسال قبلی (${fd(dn)} از ${fd(sv.ids.length)})</button>`:''}</div></div>`}
+ return`<div class="k"><b>📨 ارسال گزارش برای همه (ایتا)</b><div class="m" style="margin:4px 0 8px">${fd(ni)} نفر از ${fd(L.length)} نفر آیدی ایتا ثبت‌شده دارند. نتایج ذخیره می‌شود و برای هر دانش‌آموز به‌نوبت PDF ساخته می‌شود؛ با «ارسال» کپشن کپی و چت ایتای او باز می‌شود. دکمه‌ی 🖼 هر ردیف برای ارسال تکی است. (ردیف‌های خالی ارسال نمی‌شوند.)</div><div class="acb"><button class="bt" data-a="evqSend">📨 شروع ارسال یکجا</button>${sv?`<button class="bt s g" data-a="evqResume">▶ ادامه‌ی ارسال قبلی (${fd(dn)} از ${fd(sv.ids.length)})</button>`:''}</div></div>`}
 function sgqStartEv(fresh){if(SGQ&&SGQ.busy&&Date.now()-SGQ.bt<35000)return toast('ساخت گزارش قبلی در حال انجام است…');
  if(!gSave())return;const ek=D.k,k=D.old,gid='__ev:'+ek;
  let ids=gStu().filter(s=>S.ev.some(x=>x.sid==s.id&&x.k==ek&&inEvP(x)&&evBK(x)==k)).map(s=>s.id),st={};
@@ -1891,7 +1891,7 @@ function sgqStartEv(fresh){if(SGQ&&SGQ.busy&&Date.now()-SGQ.bt<35000)return toas
  if(!fresh){const sv=sgqLoad(gid,k);if(sv){ids=sv.ids;st=sv.st}}
  ids.forEach(i=>{const s=stOf(i);if(!sgqUrl(s&&s.eitaa))st[i]='n';else if(!st[i]||/^[nre]$/.test(st[i]))st[i]='w'});
  if(ids.every(i=>st[i]=='n'))return toast('برای هیچ‌کدام آیدی ایتا ثبت نشده؛ در «دانش‌آموزان دوره» وارد کنید.');
- SGQ={gid,k,ids,st,i:ids.findIndex(i=>!/^[dsn]$/.test(st[i])),tok:0,cur:null,busy:false,bt:0,fmt:'img'};
+ SGQ={gid,k,ids,st,i:ids.findIndex(i=>!/^[dsn]$/.test(st[i])),tok:0,cur:null,busy:false,bt:0,fmt:'pdf'};
  const o=$('#ov');o.className='on';o.onclick=sgqClick;sgqSave();if(SGQ.i<0)return sgqUI();sgqPrep()}
 async function sgqBuild(g,k,sid){const p=(((g.ss||{})[k]||{}).pf||{})[sid]||{};await pqPre({pq:p.pq||[]});
  const b=await Promise.race([htmlImg(scaleHtml(sgHtml(g,k,sid),SGQZ),760),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),30000))]);if(!b)throw new Error('empty');return b}
@@ -1901,21 +1901,21 @@ function sgqStart(g,k,fresh){if(SGQ&&SGQ.busy&&Date.now()-SGQ.bt<35000)return to
  if(!ids.length)return toast('دانش‌آموزی برای ارسال پیدا نشد.');
  ids.forEach(i=>{const s=stOf(i);if(!sgqUrl(s&&s.eitaa))st[i]='n';else if(!st[i]||/^[nre]$/.test(st[i]))st[i]='w'});
  if(ids.every(i=>st[i]=='n'))return toast('برای هیچ‌کدام آیدی ایتا ثبت نشده؛ در تب «دانش‌آموزان» وارد کنید.');
- SGQ={gid:g.id,k,ids,st,i:ids.findIndex(i=>!/^[dsn]$/.test(st[i])),tok:0,cur:null,busy:false,bt:0,fmt:'img'};
+ SGQ={gid:g.id,k,ids,st,i:ids.findIndex(i=>!/^[dsn]$/.test(st[i])),tok:0,cur:null,busy:false,bt:0,fmt:VP.tab=='dp'?'img':'pdf'};
  const o=$('#ov');o.className='on';o.onclick=sgqClick;sgqSave();if(SGQ.i<0)return sgqUI();sgqPrep()}
 async function sgqPrep(){const q=SGQ;if(!q||q.i<0)return;const id=q.ids[q.i],ek=sgqEk(q),g=ek?{}:sgOf(q.gid);
  if((!ek&&!g)||!stOf(id)){q.st[id]='s';return sgqNext()}
  if(q.cur&&q.cur.id==id){q.busy=false;return sgqUI()}
  const tok=++q.tok;q.cur=null;q.busy=true;q.bt=Date.now();sgqUI();setTimeout(()=>{if(SGQ===q&&q.tok==tok&&q.busy){q.busy=false;q.st[id]='e';sgqUI('ساخت گزارش طول کشید. «تلاش دوباره» را بزنید.')}},45000);
  try{const b=ek?await sgqBuildEv(q,id,ek):await sgqBuild(g,q.k,id);if(SGQ!==q||q.tok!=tok)return;
-  const pb=b;if(SGQ!==q||q.tok!=tok)return;const nm=ek?'ev-'+ek+'-'+stN(id).replace(/\s+/g,'-'):sgFn(g,q.k,id);q.cur={id,img:new File([b],nm+'.jpg',{type:'image/jpeg'}),pdf:new File([pb],nm+'.pdf',{type:'application/pdf'}),cap:ek?evCap(EVQ_T[ek],evqRec(q,id)):sgCap(g,q.k,id)};q.busy=false;if(/^[we]$/.test(q.st[id]))q.st[id]='r';sgqSave();sgqUI()}
+  const pb=q.fmt=='pdf'?await blobToPdf(b):b;if(SGQ!==q||q.tok!=tok)return;const nm=ek?'ev-'+ek+'-'+stN(id).replace(/\s+/g,'-'):sgFn(g,q.k,id);q.cur={id,img:new File([b],nm+'.jpg',{type:'image/jpeg'}),pdf:new File([pb],nm+'.pdf',{type:'application/pdf'}),cap:ek?evCap(EVQ_T[ek],evqRec(q,id)):sgCap(g,q.k,id)};q.busy=false;if(/^[we]$/.test(q.st[id]))q.st[id]='r';sgqSave();sgqUI()}
  catch(e){if(SGQ!==q||q.tok!=tok)return;q.busy=false;q.st[id]='e';sgqUI('ساخت گزارش ناموفق بود. «تلاش دوباره» یا «رد کردن» را بزنید.')}}
 function sgqNext(){const q=SGQ;if(!q)return;const n=q.ids.length;let j=-1;for(let d=1;d<=n;d++){const x=(Math.max(q.i,0)+d)%n;if(!/^[dsn]$/.test(q.st[q.ids[x]])){j=x;break}}
  q.cur=null;q.busy=false;q.tok++;q.i=j;sgqSave();if(j<0)return sgqUI();sgqPrep()}
 function sgqOpen(){const q=SGQ;if(!q||q.i<0||!q.cur)return;const id=q.ids[q.i];if(q.cur.id!=id)return;const s=stOf(id),u=sgqUrl(s&&s.eitaa);if(!u)return toast('آیدی ثبت‌شده معتبر نیست.');
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(q.cur.cap).catch(()=>{})}catch(e){}
  try{dlFile(sgqF(q))}catch(e){}
- if(q.st[id]!='d')q.st[id]='o';q.left=false;q.ot=Date.now();sgqSave();sgqUI('عکس ذخیره و کپشن کپی شد؛ چت ایتا باز می‌شود. فایل را پیوست و کپشن را Paste کنید، بعد به برنامه برگردید.');
+ if(q.st[id]!='d')q.st[id]='o';q.left=false;q.ot=Date.now();sgqSave();sgqUI(sgqFl(q)+' ذخیره و کپشن کپی شد؛ چت ایتا باز می‌شود. فایل را پیوست و کپشن را Paste کنید، بعد به برنامه برگردید.');
  setTimeout(()=>sgqLink(u),700)}
 function sgqShare(){const q=SGQ;if(!q||!q.cur)return;const f=sgqF(q),id=q.ids[q.i];try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(q.cur.cap).catch(()=>{})}catch(e){}
  try{navigator.share({files:[f],text:q.cur.cap}).then(()=>{if(SGQ===q&&q.ids[q.i]==id){q.st[id]='d';sgqSave();toast('✓ ارسال شد؛ گزارش نفر بعدی ساخته می‌شود');sgqNext()}},()=>{})}catch(e){toast('اشتراک‌گذاری در این مرورگر ممکن نیست.')}}
@@ -1925,7 +1925,7 @@ function sgqClick(ev){const b=ev.target.closest&&ev.target.closest('[data-q]');i
  if(c=='fmt'){q.fmt=a[1]=='pdf'?'pdf':'img';try{localStorage.setItem(SGQK+'f',q.fmt)}catch(e){}return sgqUI()}
  if(c=='go'){const x=+a[1],t=q.ids[x];if(q.st[t]=='n')return toast('برای این دانش‌آموز آیدی ثبت نشده است.');if(q.st[t]=='s')q.st[t]='w';q.cur=null;q.tok++;q.busy=false;q.i=x;sgqSave();return sgqPrep()}
  if(c=='open')return sgqOpen();if(c=='share')return sgqShare();
- if(c=='save'){if(q.cur){try{dlFile(q.cur.img);toast('✓ عکس ذخیره شد')}catch(e){toast('ذخیره عکس ناموفق بود.')}}return}
+ if(c=='save'){if(q.cur){try{dlFile(sgqF(q));toast('✓ '+sgqFl(q)+' ذخیره شد')}catch(e){toast('ذخیره ناموفق بود.')}}return}
  if(c=='cap'){try{navigator.clipboard.writeText(q.cur.cap).then(()=>toast('✓ کپشن کپی شد'),()=>toast('کپی خودکار انجام نشد.'))}catch(e){toast('کپی خودکار انجام نشد.')}return}
  if(c=='retry'){if(id){q.st[id]='w';q.cur=null}return sgqPrep()}
  if(c=='done'&&id){q.st[id]='d';return sgqNext()}
@@ -1935,9 +1935,9 @@ function sgqUI(msg){const q=SGQ,o=$('#ov');if(!q||!o)return;const g=sgqEk(q)?{na
  const chips=`<div class="sgq-l">${ids.map((i,x)=>`<button class="chip${x==q.i?' on':''}" data-q="go:${x}" style="margin:0">${E(stN(i))} • ${SGQL[q.st[i]]||''}</button>`).join('')}</div>`;
  let body='',btn='';
  if(id){const st=q.st[id],u=sgqUrl(s&&s.eitaa),ready=!!(q.cur&&q.cur.id==id),canSh=(()=>{try{return ready&&!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[sgqF(q)]}))}catch(e){return false}})();
-  const m=msg||(q.busy?'در حال ساخت گزارش…':st=='o'?'چت ایتا باز شد. پس از ارسال به برنامه برگردید.':st=='e'?'ساخت گزارش ناموفق بود.':ready?(canSh?'عکس این دانش‌آموز آماده است. «ارسال در ایتا» را بزنید، ایتا و چت دلخواه را انتخاب کنید؛ بعد از ارسال، نفر بعدی خودکار آماده می‌شود.':'عکس این دانش‌آموز آماده است. «ارسال» را بزنید؛ کپشن کپی می‌شود و چت ایتای او باز می‌شود.'):'');
+  const m=msg||(q.busy?'در حال ساخت گزارش…':st=='o'?'چت ایتا باز شد. پس از ارسال به برنامه برگردید.':st=='e'?'ساخت گزارش ناموفق بود.':ready?(canSh?sgqFl(q)+' این دانش‌آموز آماده است. «ارسال در ایتا» را بزنید، ایتا و چت دلخواه را انتخاب کنید؛ بعد از ارسال، نفر بعدی خودکار آماده می‌شود.':sgqFl(q)+' این دانش‌آموز آماده است. «ارسال» را بزنید؛ کپشن کپی می‌شود و چت ایتای او باز می‌شود.'):'');
   body=`<div class="sgq-c"><div style="display:flex;align-items:center;gap:12px">${av(s,56)}<div style="flex:1;min-width:0"><b style="font-size:18px">${E(stN(id))}</b><div class="m" dir="ltr" style="text-align:right">${E((s&&s.eitaa)||'')}</div></div><span class="bdg">${SGQL[st]||''}</span></div><p class="m" style="margin:10px 0 0">${E(m)}</p>${ready?`<div class="m" style="margin:8px 0 0;padding:8px 10px;background:var(--soft);border-radius:10px;white-space:pre-wrap;font-size:13px">${E(q.cur.cap)}</div>`:''}${ready&&u&&(st=='o'||st=='d')?`<p class="m" style="margin:6px 0 0">اگر چت باز نشد: <a href="${E(u)}" target="_blank" rel="noopener noreferrer">باز کردن چت</a></p>`:''}</div>`;
-  if(ready){if(canSh)btn+=`<button class="bt" style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);font-weight:800" data-q="share">🕊️ ارسال در ایتا</button>`;if(u)btn+=`<button class="bt${canSh?' g':''}" data-q="open">📨 ${canSh?'باز کردن چت ایتای دانش‌آموز':'ارسال'}</button>`;btn+=`<button class="bt g" data-q="save">💾 ذخیره عکس</button>`}
+  if(ready){if(canSh)btn+=`<button class="bt" style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);font-weight:800" data-q="share">🕊️ ارسال در ایتا</button>`;if(u)btn+=`<button class="bt${canSh?' g':''}" data-q="open">📨 ${canSh?'باز کردن چت ایتای دانش‌آموز':'ارسال'}</button>`;btn+=`<button class="bt g" data-q="save">💾 ذخیره ${sgqFl(q)}</button>`}
   if(st=='o')btn+=`<button class="bt sgq-ok" data-q="done">✓ ارسال شد — بعدی</button>`;
   if(st=='e')btn+=`<button class="bt" data-q="retry">↻ تلاش دوباره</button>`}
  else{const no=ids.filter(i=>q.st[i]=='n').map(stN),sk=ids.filter(i=>q.st[i]=='s').map(stN);
