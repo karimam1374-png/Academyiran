@@ -368,6 +368,11 @@ const subjOf=t=>{t=String(t||'');return /ریاضی|هندسه/.test(t)?'ریا�
 (function(){let ch=0;S.sl.forEach(x=>{if(x.subj&&x.grade)return;const st=(x.sids||[]).map(i=>S.st.find(q=>q.id==i)).find(q=>q&&CGR.includes(q.grade)),sj=x.subj||subjOf(x.t),gr=x.grade||gradeOf(x.t)||(st?st.grade:'');if(sj&&!x.subj){x.subj=sj;ch=1}if(gr&&!x.grade){x.grade=gr;ch=1}if(x.subj){const nt=x.subj+(x.grade?' '+x.grade:'');if(x.t!==nt){x.t=nt;ch=1}S.ac.forEach(e=>{if(e.sl==x.id&&e.t!==nt){e.t=nt;ch=1}})}});if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
 /* ===== برگشت به مرحله‌ی قبل (حداکثر ۱۰ مرحله) ===== */
 const UMAX=10;let UH=[],UC=JSON.stringify(S),tyT=0,lastTy=false;
+/* v145: تاریخچه‌ی «برگشت به مرحله‌ی قبل» بعد از رفرش هم می‌ماند (IndexedDB، حداکثر ۱۰ مرحله) */
+const UC0=UC,UDB=()=>new Promise((ok,no)=>{try{const q=indexedDB.open('akademi-undo',1);q.onupgradeneeded=()=>q.result.createObjectStore('u',{keyPath:'k'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}}),
+uReq=(mode,fn)=>UDB().then(db=>new Promise((ok,no)=>{const tx=db.transaction('u',mode),r=fn(tx.objectStore('u'));tx.oncomplete=()=>{db.close();ok(r&&r.result)};tx.onerror=tx.onabort=()=>{db.close();no(tx.error)}}));
+let uPT=0;const uPers=()=>{clearTimeout(uPT);uPT=setTimeout(()=>{const rec={k:'uh',cur:UC,uh:UH.slice(),ts:Date.now()};uReq('readwrite',s=>s.put(rec)).catch(()=>{})},250)};
+uReq('readonly',s=>s.get('uh')).then(r=>{if(r&&r.cur===UC0&&Array.isArray(r.uh)&&r.uh.length){UH=r.uh.concat(UH);while(UH.length>UMAX)UH.shift();uBtnUpd()}}).catch(()=>{});
 document.addEventListener('input',()=>{tyT=Date.now()},true);
 const normS=()=>{if(!S||typeof S!='object')S={};S.info=Object.assign({teacher:'استاد کریم‌تبار',brand:'آکادمی ایران',phone:''},S.info||{});['st','sl','rp','pl','gp','ac','ev','sg','nt'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]})};
 function uBtnUpd(){document.querySelectorAll('.ubt').forEach(b=>{b.classList.toggle('off',!UH.length);const i=b.querySelector('i');if(i)i.textContent=UH.length?fd(UH.length):''})}
@@ -379,10 +384,10 @@ function undo(){flush();if(!UH.length)return toast('مرحله‌ای برای �
  UH.pop();S=o;normS();UC=JSON.stringify(S);lastTy=false;clearTimeout(svT);clearTimeout(agT);
  try{localStorage.setItem(KEY,UC)}catch(e){toast('⚠ ذخیره‌سازی ناموفق بود؛ از تنظیمات پشتیبان بگیرید.')}
  if(inForm&&ST.length)back();else{if(inForm){D=null;dfClear()}try{render()}catch(e){V='home';VP={};ST.length=0;D=null;render()}}
- toast('↶ برگشت انجام شد'+(UH.length?' • '+fd(UH.length)+' مرحله‌ی دیگر':''))}
+ uPers();toast('↶ برگشت انجام شد'+(UH.length?' • '+fd(UH.length)+' مرحله‌ی دیگر':''))}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key=='z'||e.key=='Z')){const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;e.preventDefault();undo()}});
 let svT=0;const save=()=>{try{p7AcSync()}catch(e){}try{sgAcSync()}catch(e){}clearTimeout(svT);svT=setTimeout(flush,150)},flush=()=>{clearTimeout(svT);let j;try{j=JSON.stringify(S)}catch(e){return}
- if(j!==UC){const ty=Date.now()-tyT<1200;if(!(ty&&lastTy&&UH.length))UH.push(UC);lastTy=ty;while(UH.length>UMAX)UH.shift();UC=j;uBtnUpd()}
+ if(j!==UC){const ty=Date.now()-tyT<1200;if(!(ty&&lastTy&&UH.length))UH.push(UC);lastTy=ty;while(UH.length>UMAX)UH.shift();UC=j;uBtnUpd();uPers()}
  try{localStorage.setItem(KEY,j)}catch(e){toast('⚠ ذخیره‌سازی ناموفق بود؛ از تنظیمات پشتیبان بگیرید.')}};
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush()});
 function toast(t){if(t==='✓ ذخیره شد'){clearTimeout(dfT);try{localStorage.removeItem(KEY+'.draft')}catch(e){}}const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
@@ -392,14 +397,16 @@ const lines=s=>String(s||'').split(/\n+/).map(x=>x.replace(/^[\s•\-*✓✅⚠�
 const autoPct=(a,b)=>{const S=lines(a).length,W=lines(b).length,T=S+W;return T?{S,W,T,p:S/T*100}:null};
 /* ===== ناوبری ===== */
 let V='home',VP={},ST=[],D=null,open=null,wk=0,navPop=false,mv=0,mo=0,selDay=null;
+const NK=KEY+'.nav',navSave=()=>{try{localStorage.setItem(NK,JSON.stringify({V,VP,open,ST:ST.slice(-10),t:Date.now()}))}catch(e){}};
 function go(v,p){ST.push([V,VP,open]);V=v;VP=p||{};open=null;history.pushState({},'');render();scrollTo(0,0)}
-function back(){if(ST.length)history.back();else{dfClear();V='home';VP={};render()}}
+function navPopApply(){if(WSF){wsfClose();return}dfClear();const x=ST.pop();if(x){V=x[0];VP=x[1];open=x[2];D=null}else{V='home';VP={}}render()}
+function back(){if(ST.length){const n=ST.length;history.back();setTimeout(()=>{if(ST.length===n)navPopApply()},150)}else{dfClear();V='home';VP={};render()}}
 /* v123: نوار یکسان پایین همه‌ی فرم‌های گزارش: ذخیره (سبز) / مشاهده گزارش (آبی) / حذف (قرمز) */
 const RBT=(c,a,t)=>`<button class="bt" style="background:${c};color:#fff;border:0;border-bottom:0;flex:1 1 130px;width:auto;max-width:none;margin:0;padding:13px 10px;font-size:16px" data-a="${a}">${t}</button>`,
 repBar=(sa,va,da)=>`<div class="acb" style="margin-top:16px;gap:8px;flex-wrap:wrap">${RBT('#15803d',sa,'💾 ذخیره')}${RBT('#1d4ed8',va,'👁 مشاهده گزارش')}${RBT('#dc2626',da,'🗑 حذف')}</div>`;
 function goHome(){ST=[];V='home';VP={};open=null;D=null;render();scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.top');if(!t||V=='home')return;if(e.target.closest('button,a,input,select,textarea,label,[data-a]'))return;if(/Edit$/.test(V)&&!confirm('تغییرات ذخیره‌نشده از بین می‌رود. به منوی اصلی بروید؟'))return;goHome()});
-addEventListener('popstate',()=>{if(WSF){wsfClose();return}dfClear();const x=ST.pop();if(x){V=x[0];VP=x[1];open=x[2];D=null}else{V='home';VP={}}render()});
+addEventListener('popstate',()=>navPopApply());
 /* ===== نمایش ===== */
 const LOGO='<svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff"/><circle cx="32" cy="32" r="27" fill="#1d4ed8"/><path d="M14 24c6-3 12-3 18 1 6-4 12-4 18-1v22c-6-3-12-3-18 1-6-4-12-4-18-1z" fill="#fff"/><path d="M32 25v22" stroke="#1d4ed8" stroke-width="2"/><path d="M32 8l2.6 5.3 5.8.8-4.2 4.1 1 5.8L32 21.3l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fde047"/></svg>';
 function top(t,sub,right){return V=='home'?`<div class="top">${LOGO}<b>${t}${sub?'<small>'+sub+'</small>':''}</b>${right||''}${undoBtn()}</div>`:`<div class="top"><button class="bkh" data-a="back" aria-label="بازگشت">↩</button><b class="bb">آکادمی ایران<small>آموزش و پرورش ایران فردا</small></b><span class="tt">${t}${sub?'<small> • '+sub+'</small>':''}</span>${right||''}${undoBtn()}</div>`}
@@ -408,7 +415,7 @@ function dayOfSl(x,key){const h=(x.dh||[]).slice().sort((a,b)=>jn(a.to)-jn(b.to)
 function sessOn(key){return sessOn0(key).concat(sgOn(key)).sort((a,b)=>tm(a.s)-tm(b.s))}
 function sessOn0(key){const j=wdi(key);return S.sl.filter(x=>x.rep=='o'?x.date==key:(dayOfSl(x,key)==j&&key>=(x.from||'0/0/0')&&!(x.skip||[]).includes(key))&&jn(key)>=jn(x.from||'1/1/1')).sort((a,b)=>tm(a.s)-tm(b.s))}
 function sessKey(){return 0}
-function render(){const f={home:vHome,sched:vSched,sg:vSg,pv:vPv,sgv:vSgv,sgEdit:vSgEdit,slEdit:vSlEdit,stu:vStu,stEdit:vStEdit,rpl:vRpl,rpEdit:vRpEdit,files:vFiles,file:vFile,course:vCourse,plEdit:vPlEdit,plView:vPlView,gpEdit:vGpEdit,gpView:vGpView,sgDpEdit:vSgDpEdit,sgPerEdit:vSgPerEdit,set:vSet,nt:vNt,ntEdit:vNtEdit,acc:vAcc,acEdit:vAcEdit,ev:vEv,evEdit:vEvEdit,evGrid:vEvGrid}[V]||vHome;$('#app').className=({sched:mv?'e':'c',stu:'w',rpl:'w',course:'w cv',ev:'w',evGrid:'xg',home:'h',sg:'w',pv:'w',sgv:(VP&&VP.tab=='dp'?'w':'e')})[V]||'e';$('#app').innerHTML=f()+(V=='home'?'':'<button class="bkf" data-a="back" aria-label="بازگشت"><span>↩</span> بازگشت</button>');if(V=='set')bkFill();if(V=='rpEdit'||(V=='evEdit'&&D&&D.k=='pro'))lvUpd();if(selDay){const e=document.getElementById('d'+selDay.replace(/\//g,'_'));selDay=null;if(e){e.scrollIntoView({block:'start'});e.classList.add('flash')}}}
+function render(){navSave();const f={home:vHome,sched:vSched,sg:vSg,pv:vPv,sgv:vSgv,sgEdit:vSgEdit,slEdit:vSlEdit,stu:vStu,stEdit:vStEdit,rpl:vRpl,rpEdit:vRpEdit,files:vFiles,file:vFile,course:vCourse,plEdit:vPlEdit,plView:vPlView,gpEdit:vGpEdit,gpView:vGpView,sgDpEdit:vSgDpEdit,sgPerEdit:vSgPerEdit,set:vSet,nt:vNt,ntEdit:vNtEdit,acc:vAcc,acEdit:vAcEdit,ev:vEv,evEdit:vEvEdit,evGrid:vEvGrid}[V]||vHome;$('#app').className=({sched:mv?'e':'c',stu:'w',rpl:'w',course:'w cv',ev:'w',evGrid:'xg',home:'h',sg:'w',pv:'w',sgv:(VP&&VP.tab=='dp'?'w':'e')})[V]||'e';$('#app').innerHTML=f()+(V=='home'?'':'<button class="bkf" data-a="back" aria-label="بازگشت"><span>↩</span> بازگشت</button>');if(V=='set')bkFill();if(V=='rpEdit'||(V=='evEdit'&&D&&D.k=='pro'))lvUpd();if(selDay){const e=document.getElementById('d'+selDay.replace(/\//g,'_'));selDay=null;if(e){e.scrollIntoView({block:'start'});e.classList.add('flash')}}}
 function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  const cnt=c=>S.st.filter(x=>inC(x,c)).length;
  return top('آکادمی ایران','آموزش و پرورش ایران فردا')+
@@ -419,7 +426,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۴۳',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۴۵',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
@@ -2110,7 +2117,9 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id!='ntSel'||!D||V!
  dfSave();render()});
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-history.replaceState({},'');try{const dr=JSON.parse(localStorage.getItem(DK)||'null');if(dr&&dr.D&&DFORMS.includes(dr.V)){V=dr.V;VP=dr.VP||{};D=dr.D;setTimeout(()=>toast('پیش‌نویس ذخیره‌نشده‌ی شما بازیابی شد'),400)}}catch(e){}try{if(p7AcSync()|sgAcSync())flush()}catch(e){}render();
+history.replaceState({},'');try{const dr=JSON.parse(localStorage.getItem(DK)||'null');if(dr&&dr.D&&DFORMS.includes(dr.V)){V=dr.V;VP=dr.VP||{};D=dr.D;setTimeout(()=>toast('پیش‌نویس ذخیره‌نشده‌ی شما بازیابی شد'),400)}}catch(e){}
+try{const nv=JSON.parse(localStorage.getItem(NK)||'null');if(nv&&nv.V&&Date.now()-nv.t<216e5&&Array.isArray(nv.ST)){ST=nv.ST.slice(-10);if(!D){if(DFORMS.includes(nv.V)){const x=ST.pop();if(x){V=x[0];VP=x[1]||{};open=x[2]==null?null:x[2]}}else{V=nv.V;VP=nv.VP||{};open=nv.open==null?null:nv.open}}if(history.length<=1)ST.forEach(()=>history.pushState({},''))}}catch(e){ST=[]}
+try{if(p7AcSync()|sgAcSync())flush()}catch(e){}render();
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!d||!d.ngt)return;const sc=String(d.ngs).split(':');if(sc[0]=='sg'){const g=sgOf(sc[1]);if(!g)return;g.negTx=g.negTx||{};g.negTx[d.ngt]=t.value.trim()}else{const I=S.info;I.negTx=I.negTx||{};const o=I.negTx[sc[1]]=I.negTx[sc[1]]||{};o[d.ngt]=t.value.trim()}save();toast('✓ ذخیره شد')});
 window.__ak={portalBuild,ptLast:()=>PTlast,newEv,evExams,gpPlanCap,gpRepHtml,gpPlanHtml,gpRpBlock,gpForRp,grHtml,grData,grBody,planImgHtml,repHtml,imgPage,S:()=>S,go,render,rpHtml,plHtml,htmlImg,tdy,dadd,wdi,sessOn};
 })();
