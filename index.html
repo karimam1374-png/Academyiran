@@ -259,7 +259,6 @@ input[type=range]{padding:0;height:34px;accent-color:var(--a)}
 .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;border:0;background:transparent;color:var(--t);border-radius:14px;padding:11px 6px;font-weight:800;font-size:14.5px;line-height:1.5;text-align:center}
 .seg button .si{font-size:20px;line-height:1}
 #app [data-a="stSave"],#app [data-a="slSave"],#app [data-a="acSave"],#app [data-a="plSave"],#app [data-a="gpSave"],#app [data-a="sgSave"],#app [data-a="ntSave"],#app [data-a^="sgPerSave:"],#app [data-a^="sgDpSave:"],#app [data-a="rpSave:0"]{display:none!important}
-.p7h .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg button.on{background:var(--a);color:#fff;box-shadow:0 4px 12px #1f3a9340}
 .ut{display:flex;gap:4px;margin-top:14px;border-bottom:2px solid var(--l)}
 .p7h>.ut:first-child{margin-top:0}
@@ -378,7 +377,7 @@ uReq('readonly',s=>s.get('uh')).then(r=>{if(r&&r.cur===UC0&&Array.isArray(r.uh)&
 document.addEventListener('input',()=>{tyT=Date.now()},true);
 const normS=()=>{if(!S||typeof S!='object')S={};S.info=Object.assign({teacher:'استاد کریم‌تبار',brand:'آکادمی ایران',phone:''},S.info||{});['st','sl','rp','pl','gp','ac','ev','sg','nt'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]})};
 function uBtnUpd(){document.querySelectorAll('.ubt').forEach(b=>{const r=b.dataset.a=='redo',off=r?!RH.length:!UH.length;b.classList.toggle('off',off);if(r)b.disabled=off})}
-const undoBtn=()=>`<button class="ubt${UH.length?'':' off'}" data-a="undo" aria-label="برگشت به مرحله‌ی قبل" title="برگشت به مرحله‌ی قبل"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5 3.5 9.5l5-5"/><path d="M3.5 9.5h10a6 6 0 0 1 0 12H9"/></svg></button><button class="ubt rdo${RH.length?'':' off'}" data-a="redo" ${RH.length?'':'disabled '}aria-label="رفتن به مرحله‌ی بعد" title="رفتن به مرحله‌ی بعد"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M8.5 14.5 3.5 9.5l5-5"/><path d="M3.5 9.5h10a6 6 0 0 1 0 12H9"/></svg></button>`;
+const undoBtn=()=>`<button class="ubt rdo${RH.length?'':' off'}" data-a="redo" ${RH.length?'':'disabled '}aria-label="رفتن به مرحله‌ی بعد" title="رفتن به مرحله‌ی بعد"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M8.5 14.5 3.5 9.5l5-5"/><path d="M3.5 9.5h10a6 6 0 0 1 0 12H9"/></svg></button><button class="ubt${UH.length?'':' off'}" data-a="undo" aria-label="برگشت به مرحله‌ی قبل" title="برگشت به مرحله‌ی قبل"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5 3.5 9.5l5-5"/><path d="M3.5 9.5h10a6 6 0 0 1 0 12H9"/></svg></button>`;
 function undo(){flush();if(!UH.length)return toast('مرحله‌ای برای برگشت وجود ندارد');
  const inForm=D&&(DFORMS.includes(V)||V=='evGrid');
  if(inForm&&!confirm('فرم باز بسته می‌شود (تغییرات ذخیره‌نشده‌ی آن از بین می‌رود) و آخرین تغییر ثبت‌شده برگردانده می‌شود. ادامه؟'))return;
@@ -436,7 +435,7 @@ function vHome(){const T=tdy(),ts=sessOn(T),nx=ts.find(x=>tm(x.e)>nowM());
  <div style="margin-top:10px"><button class="cd" style="width:100%" data-a="go:set"><span class="i">⚙️</span><b>تنظیمات و پشتیبان‌گیری</b></button></div>
  <button class="cd big acg" style="margin-top:10px" data-a="go:acc"><span class="i">💰</span><span><b style="font-size:18px">حساب</b><small>${acHome()}</small></span></button>
     <p class="m" style="text-align:center;margin-top:22px">${E(S.info.brand)} — ${E(S.info.teacher)}<br><span style="font-size:12px;opacity:.75">نسخه ${APPV}</span></p>`}
-const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۵۲',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
+const mny=v=>{const r=String(nd(String(v==null?'':v))).replace(/\D/g,'');return r?fd(r.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')):''},APPV='۱۵۳',MVRT='مشاهده و ارسال گزارش',mvrB=(a,x)=>`<button class="bt s mvr" data-a="${a}"${x||''}>${MVRT}</button>`;const SL1='آموزش و پرورش ایران فردا',SL2='یک سال ، یک مسیر و یک پشتیبان';
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ----- برنامه کلاس‌ها ----- */
 const DC=['#e11d48','#2563eb','#16a34a','#7c3aed','#f97316','#0d9488','#db2777'],SH=['ش','ی','د','س','چ','پ','ج'],WDS=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'],dcs=j=>'--dc:'+DC[j],dnum=k=>+String(k).split('/')[2],dshort=k=>{const z=String(k).split('/').map(Number);return fd(z[2])+' '+MON[z[1]-1]};
