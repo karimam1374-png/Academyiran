@@ -1059,8 +1059,8 @@ function pcP(c){c=isSup(c)?c:'p7';const o=S[c]=(S[c]&&typeof S[c]=='object')?S[c
  if(!o.per.some(x=>x.id==o.cur))o.cur=(o.per[0]&&o.per[0].id)||'azar';
  return o}
 function p7P(){return pcP(PC)}
-const pnIdx=()=>p7P().per.findIndex(x=>x.id==p7Cur()),pnPath=k=>String(k).startsWith('sg')?'info.pn_'+k:PC+'.per.'+pnIdx()+'.pn_'+k,pnGet=k=>{if(String(k).startsWith('sg'))return String(S.info['pn_'+k]||'');const x=p7P().per[pnIdx()]||{};return String(x['pn_'+k]!=null?x['pn_'+k]:((k=='jam'&&PC=='p7'&&p7Cur()==p7F())?(S.info.portalName||''):''))},p7Cur=()=>p7P().cur,p7F=()=>p7P().per[0].id,p7Nm=()=>(p7P().per.find(x=>x.id==p7Cur())||{name:''}).name,
- function p7HasPer(s,perId){
+const pnIdx=()=>p7P().per.findIndex(x=>x.id==p7Cur()),pnPath=k=>String(k).startsWith('sg')?'info.pn_'+k:PC+'.per.'+pnIdx()+'.pn_'+k,pnGet=k=>{if(String(k).startsWith('sg'))return String(S.info['pn_'+k]||'');const x=p7P().per[pnIdx()]||{};return String(x['pn_'+k]!=null?x['pn_'+k]:((k=='jam'&&PC=='p7'&&p7Cur()==p7F())?(S.info.portalName||''):''))},p7Cur=()=>p7P().cur,p7F=()=>((p7P().per[0]||{}).id||'azar'),p7Nm=()=>(p7P().per.find(x=>x.id==p7Cur())||p7P().per[0]||{name:'آذر'}).name;
+function p7HasPer(s,perId){
   const p=s&&(s.p7ps||s.pers||s.per);
   if(p==null||p===''||(Array.isArray(p)&&!p.length))return false;
   if(Array.isArray(p))return p.map(String).includes(String(perId));
@@ -1075,7 +1075,7 @@ function p7Unenroll(s,perId){
   if(!s)return;
   s.p7ps=Array.isArray(s.p7ps)?s.p7ps.filter(x=>String(x)!==String(perId)):(s.p7ps&&String(s.p7ps)!==String(perId)?[s.p7ps]:[]);
 }
-inPS=(s,c)=>true,inP7=s=>{
+const inPS=(s,c)=>true,inP7=s=>{
   const cur=String(p7Cur()),first=String(p7F());
   // دوره پیش‌فرض (آذر): همه دانش‌آموزان این دوره پشتیبانی دیده می‌شوند
   if(cur===first||cur==='azar')return true;
@@ -2449,7 +2449,8 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id!='ntSel'||!D||V!
 if('serviceWorker' in navigator){const hadC=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadC||rl)return;rl=1;try{flush()}catch(e){}setTimeout(()=>{const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;location.reload()},300)});navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}
 history.replaceState({},'');try{const dr=JSON.parse(localStorage.getItem(DK)||'null');if(dr&&dr.D&&DFORMS.includes(dr.V)){V=dr.V;VP=dr.VP||{};D=dr.D;setTimeout(()=>toast('پیش‌نویس ذخیره‌نشده‌ی شما بازیابی شد'),400)}}catch(e){}
 try{const nv=JSON.parse(localStorage.getItem(NK)||'null');if(nv&&nv.V&&Date.now()-nv.t<216e5&&Array.isArray(nv.ST)){ST=nv.ST.slice(-10);if(!D){if(DFORMS.includes(nv.V)){const x=ST.pop();if(x){V=x[0];VP=x[1]||{};open=x[2]==null?null:x[2]}}else{V=nv.V;VP=nv.VP||{};open=nv.open==null?null:nv.open}}if(history.length<=1)ST.forEach(()=>history.pushState({},''))}}catch(e){ST=[]}
-try{if(p7AcSync()|sgAcSync())flush()}catch(e){}render();
+try{if(p7AcSync()|sgAcSync())flush()}catch(e){}
+try{render()}catch(e){console.error(e);try{$('#app').innerHTML='<div class="k" style="margin:20px"><b>خطا در بارگذاری</b><p class="m">'+((e&&e.message)||e)+'</p><button class="bt" onclick="location.reload()">تلاش دوباره</button><button class="bt g" onclick="localStorage.removeItem(\'akarimtabar.v1\');location.reload()">بازنشانی داده‌ها</button></div>'}catch(_){}};
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!d||!d.ngt)return;const sc=String(d.ngs).split(':');if(sc[0]=='sg'){const g=sgOf(sc[1]);if(!g)return;g.negTx=g.negTx||{};g.negTx[d.ngt]=t.value.trim()}else{const I=S.info;I.negTx=I.negTx||{};const o=I.negTx[sc[1]]=I.negTx[sc[1]]||{};o[d.ngt]=t.value.trim()}save();toast('✓ ذخیره شد')});
 window.__ak={portalBuild,ptLast:()=>PTlast,newEv,evExams,gpPlanCap,gpRepHtml,gpPlanHtml,gpRpBlock,gpForRp,grHtml,grData,grBody,planImgHtml,repHtml,imgPage,S:()=>S,go,render,rpHtml,plHtml,htmlImg,tdy,dadd,wdi,sessOn};
 })();
