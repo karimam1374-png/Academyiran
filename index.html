@@ -1061,15 +1061,22 @@ function pcP(c){c=isSup(c)?c:'p7';const o=S[c]=(S[c]&&typeof S[c]=='object')?S[c
 function p7P(){return pcP(PC)}
 const pnIdx=()=>p7P().per.findIndex(x=>x.id==p7Cur()),pnPath=k=>String(k).startsWith('sg')?'info.pn_'+k:PC+'.per.'+pnIdx()+'.pn_'+k,pnGet=k=>{if(String(k).startsWith('sg'))return String(S.info['pn_'+k]||'');const x=p7P().per[pnIdx()]||{};return String(x['pn_'+k]!=null?x['pn_'+k]:((k=='jam'&&PC=='p7'&&p7Cur()==p7F())?(S.info.portalName||''):''))},p7Cur=()=>p7P().cur,p7F=()=>p7P().per[0].id,p7Nm=()=>(p7P().per.find(x=>x.id==p7Cur())||{name:''}).name,
  inPS=(s,c)=>true,inP7=s=>{
-  const cur=p7Cur(),first=p7F();
+  const cur=String(p7Cur()),first=String(p7F());
+  // دوره پیش‌فرض (آذر): همه دانش‌آموزان این دوره پشتیبانی دیده می‌شوند
+  if(cur===first||cur==='azar')return true;
+  // دوره‌های جدید: فقط دانش‌آموزانی که صریحاً به این دوره وصل شده‌اند
   const p=s&&(s.p7ps||s.pers||s.per);
-  if(p==null||p===''||(Array.isArray(p)&&!p.length))return cur===first;
-  if(Array.isArray(p))return p.map(String).includes(String(cur));
-  return String(p)===String(cur);
+  if(p==null||p===''||(Array.isArray(p)&&!p.length))return false;
+  if(Array.isArray(p))return p.map(String).includes(cur);
+  return String(p)===cur;
 },
- gpIn=g=>!isSup(g.c)||(g.per||pcP(g.c).per[0].id)==pcP(g.c).cur,evPerOf=x=>x.per||pcP(x.c||PC||'p7').per[0].id,inEvP=x=>evPerOf(x)==pcP(x.c||PC||'p7').cur,evInC=x=>true;
+ gpIn=g=>!isSup(g.c)||(g.per||pcP(g.c).per[0].id)==pcP(g.c).cur,evPerOf=x=>x.per||pcP(x.c||PC||'p7').per[0].id,inEvP=x=>{
+  const c=x.c||PC||'p7',cur=String(pcP(c).cur),first=String((pcP(c).per[0]||{}).id||'azar');
+  if(!x.per)return cur===first||cur==='azar';
+  return String(x.per)===cur;
+},evInC=x=>true;
 const p7MonNow=()=>MON[+tdy().split('/')[1]-1],p7IsNow=x=>{const o=p7P(),m=p7MonNow(),L=o.per.filter(q=>String(q.name).includes(m));return L.length&&L[L.length-1].id==x.id};
-function p7PerBar(){const o=p7P();return`<div class="pb pb2"><div class="pb-right"><label class="pbl" for="p7PerSel">نام دوره</label><select id="p7PerSel" class="pb-sel-blue">${o.per.map(x=>`<option value="${E(x.id)}"${x.id==o.cur?' selected':''}>${E(x.name)}${p7IsNow(x)?' — جاری':''}</option>`).join('')}</select><button class="pbi" data-a="p7Ren" title="تغییر نام دوره" aria-label="تغییر نام دوره">✏️</button></div><button class="pbn" data-a="p7New">➕ ایجاد دوره</button></div>`}
+function p7PerBar(){const o=p7P();return`<div class="pb pb2"><div class="pb-right"><label class="pbl" for="p7PerSel">نام دوره</label><select id="p7PerSel" class="pb-sel-blue">${o.per.map(x=>`<option value="${E(x.id)}"${x.id==o.cur?' selected':''}>${E(x.name)}${p7IsNow(x)?' — جاری':''}</option>`).join('')}</select><button class="pbi" data-a="p7Ren" title="تغییر نام دوره" aria-label="تغییر نام دوره">✏️</button></div><button class="pbn" data-a="p7New">➕ ایجاد دوره</button><button class="bt s" style="height:46px;margin:0;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:0;border-radius:14px;font-weight:800;padding:0 14px;white-space:nowrap" data-a="p7CopySt">📋 کپی دانش‌آموزان از دوره دیگر</button></div>`}
 /* ===== تب «نتایج آزمون جامع» (ادغام ارزیابی + نتایج): ثبت نتایج / گزارش عملکرد ===== */
 function jamResTab(L){let h='';
  if(!L.length)return h+'<div class="emp">دانش‌آموزی در این دوره ثبت نشده است. از تب «دانش‌آموزان دوره» اضافه کنید.</div>';
@@ -1276,7 +1283,33 @@ if(k=='tkT'){const x=S.tk.find(q=>q.id==a[1]);if(!x)return;if(x.rep&&a[2]){x.dm=
  if(k=='pgAllCards'){return pgAllCards()}
  if(k=='p7AddMon'){const n=(prompt('نام ماه جدید را بنویسید:','خرداد')||'').trim();if(!n)return;const o=p7P();if(o.per.some(x=>x.name==n)){o.cur=o.per.find(x=>x.name==n).id;save();toast('این ماه از قبل بود');return render()}
   const id='m_'+uid();o.per.push({id,name:n,fee:Math.round(+((o.per.find(x=>x.id==o.cur)||{}).fee)||0),pay:{}});o.cur=id;save();toast('✓ ماه «'+n+'» اضافه شد');return render()}
- if(k=='p7New'){const n=(prompt('نام دوره‌ی جدید را بنویسید:','دوره '+MON[+tdy().split('/')[1]%12]+' ماه')||'').trim();if(!n)return;const o=p7P(),id=uid();o.per.push({id,name:n});o.cur=id;VP.rx='';VP.sess='';VP.ptk='';VP.gid=null;PTlast=null;PTsel=null;save();toast('✓ «'+n+'» ثبت شد؛ دوره‌ی جدید کاملاً خالی است.');return render()}
+ if(k=='p7New'){const n=(prompt('نام دوره‌ی جدید را بنویسید:','دوره '+MON[+tdy().split('/')[1]%12]+' ماه')||'').trim();if(!n)return;const o=p7P(),id=uid();o.per.push({id,name:n,fee:0,pay:{}});o.cur=id;VP.rx='';VP.sess='';VP.ptk='';VP.gid=null;PTlast=null;PTsel=null;save();toast('✓ «'+n+'» ثبت شد؛ دوره‌ی جدید خالی است. برای آوردن دانش‌آموزان قبلی روی «کپی دانش‌آموزان» بزنید.');return render()}
+  if(k=='p7CopySt'){const o=p7P(),cur=o.cur;
+    const others=o.per.filter(x=>x.id!=cur);
+    if(!others.length)return toast('دورهٔ دیگری برای کپی وجود ندارد.');
+    const opts=others.map((x,i)=>fd(i+1)+') '+x.name).join('\n');
+    const ans=(prompt('دانش‌آموزان کدام دوره به «'+(o.per.find(x=>x.id==cur)||{}).name+'» کپی شوند؟\n'+opts+'\n\nشماره را بنویسید:','1')||'').trim();
+    const ix=parseInt(ans,10)-1;
+    if(!(ix>=0&&ix<others.length))return toast('شماره معتبر نیست.');
+    const src=others[ix].id;
+    // source students: those tagged with src, OR (if src is first/azar) all untagged p7 students
+    const first=String((o.per[0]||{}).id||'azar');
+    let n=0;
+    S.st.forEach(s=>{
+      if(!inC(s,PC))return;
+      const p=s.p7ps||s.pers||s.per;
+      let inSrc=false;
+      if(p==null||p===''||(Array.isArray(p)&&!p.length))inSrc=(String(src)===first||src==='azar');
+      else if(Array.isArray(p))inSrc=p.map(String).includes(String(src));
+      else inSrc=String(p)===String(src);
+      if(!inSrc)return;
+      s.p7ps=Array.isArray(s.p7ps)?s.p7ps.slice():(s.p7ps?[s.p7ps]:[]);
+      if(!s.p7ps.map(String).includes(String(cur))){s.p7ps.push(cur);n++}
+      // ensure they stay in this support course
+      if(!cl(s).includes(PC)){s.courses=cl(s).concat([PC]);s.course=s.courses[0]}
+    });
+    save();toast(n?('✓ '+fd(n)+' دانش‌آموز از «'+others[ix].name+'» به این دوره کپی شد'):'دانش‌آموز جدیدی برای کپی نبود (شاید قبلاً کپی شده‌اند).');
+    return render()}
   if(k=='p7Ren'){const o=p7P(),x=o.per.find(q=>q.id==o.cur),n=(prompt('نام دوره:',x.name)||'').trim();if(!n)return;x.name=n;save();return render()}
  if(k=='gNext'){const d=D;if(!d||!d._grid)return;d.date=nd(d.date);if(!okd(d.date))return toast('تاریخ آزمون را از تقویم انتخاب کنید.');if(!String(d.title||'').trim())return toast('نام آزمون را بنویسید.');if(!d.subs.some(x=>String(x).trim()))return toast('حداقل یک درس بنویسید.');d._st=2;return render()}
  if(k=='gBack1'){if(D&&D._grid){D._st=1;return render()}return}
