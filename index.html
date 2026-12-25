@@ -256,6 +256,10 @@ input[type=range]{padding:0;height:34px;accent-color:var(--a)}
 .pb button{flex:0 0 auto;height:46px;margin:0;border-radius:14px;font-weight:800;padding:0 16px}
 .pb .pbi{width:46px;padding:0;background:var(--soft);border:1.5px solid var(--l);color:var(--t);font-size:18px}
 .pb .pbn{background:linear-gradient(135deg,#22c55e,#15803d);border:0;color:#fff;font-size:14.5px;box-shadow:0 4px 12px #16a34a44}
+.pb2{flex-direction:row;flex-wrap:wrap;gap:10px}
+.pb2 .pb-right{display:flex;align-items:center;gap:8px;flex:1 1 200px;min-width:0}
+.pb2 .pb-sel-blue{background:linear-gradient(135deg,#dbeafe,#eff6ff);border:2px solid #3b82f6;color:#1e40af;border-radius:14px;font-weight:800}
+.pb2 .pbn{flex:0 0 auto;min-width:130px}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;background:var(--soft);padding:5px;border-radius:18px}
 .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;border:0;background:transparent;color:var(--t);border-radius:14px;padding:11px 6px;font-weight:800;font-size:14.5px;line-height:1.5;text-align:center}
 .seg button .si{font-size:20px;line-height:1}
@@ -575,7 +579,8 @@ function dayEditor(d){const rows=d.rows||[],days=[...new Set(rows.map(r=>+r.d).c
  return days.map(j=>{const items=rows.map((r,i)=>[r,i]).filter(([r])=>+r.d==j),nm=j==7?'هر روز':WD[j];
   return`<div style="border:2px solid ${DC[j%7]};border-radius:14px;padding:8px 10px;margin:10px 0"><div class="row"><b style="color:${DC[j%7]};font-size:17px">${nm}${j<7&&fok?' — '+dsh(dadd(nd(d.from),j)):''}</b><button class="bt r s n" data-a="dayDel:${j}">🗑 حذف روز</button></div>`+items.map(([r,i],n)=>`<div style="border-top:${n?'1px dashed var(--l)':'0'};padding:6px 0"><div class="row"><span class="m">مورد ${fd(n+1)}</span><button class="bt r s n" data-a="rowDel:${i}">✕</button></div><input data-f="rows.${i}.s" list="sj" value="${E(r.s)}" placeholder="درس"><label class="f" style="margin-top:2px">عنوان بالای باکس در عکس (قابل تغییر)</label><input data-f="rows.${i}.h" list="hd" value="${E(r.h==null?'مطالعه و تمرین سوالات':r.h)}" placeholder="مطالعه و تمرین سوالات"><textarea data-f="rows.${i}.t" style="min-height:60px" placeholder="چه مباحثی؟ مثلاً فصل ۳ صفحه ۴۰ تا ۵۵ و حل ۱۰ تمرین">${E(r.t)}</textarea><input data-f="rows.${i}.m" inputmode="numeric" value="${E(r.m?fd(r.m):'')}" placeholder="مدت مطالعه (دقیقه) — اختیاری"></div>`).join('')+`<button class="bt g s" data-a="rowAddD:${j}">➕ افزودن مورد مطالعه‌ی دیگر برای ${nm}</button></div>`}).join('')
  +`<label class="f">📅 انتخاب روز</label><select id="dayAdd"><option value="">انتخاب روز از لیست…</option>${free.map(j=>`<option value="${j}">${j==7?'هر روز':WD[j]}</option>`).join('')}</select><p class="m">روز را از لیست انتخاب کنید، سپس هر تعداد مورد مطالعه برای همان روز اضافه کنید.</p><datalist id="hd"><option value="مطالعه و تمرین سوالات"><option value="مرور و رفع اشکال"><option value="تکمیل کاربرگ"><option value="آمادگی آزمون"><option value="مطالعه درس"></datalist><datalist id="sj">${SUBJ.map(x=>`<option value="${x}">`).join('')}</datalist>`}
-function vSlEdit(){const d=D,ph=S.st;return top(d._new?'کلاس جدید':'ویرایش کلاس')+`<div class="k"><div class="row"><div><label class="f">ساعت شروع</label><input type="time" data-f="s" value="${E(d.s)}"></div><div><label class="f">ساعت پایان</label><input type="time" data-f="e" value="${E(d.e)}"></div></div>
+function vSlEdit(){const d=D,ph=S.st;return top(d._new?'کلاس جدید':'ویرایش کلاس')+`<div class="k"><label class="f">عنوان کلاس *</label><input data-f="t" value="${E(d.t||'')}" placeholder="مثلاً ریاضی هفتم — گروه صبح"><p class="m" style="margin:4px 0 10px">این عنوان در برنامه کاری هفتگی نمایش داده می‌شود و کلاس‌ها بر اساس آن شناخته می‌شوند.</p>
+ <div class="row"><div><label class="f">ساعت شروع</label><input type="time" data-f="s" value="${E(d.s)}"></div><div><label class="f">ساعت پایان</label><input type="time" data-f="e" value="${E(d.e)}"></div></div>
  
  <label class="f">دانش‌آموزان این کلاس</label>${ph.length?`<div>${d.sids.filter(stOf).map(i=>`<button class="chip on" data-a="tgs:${i}">${E(stN(i))} ✕</button>`).join('')}</div><select id="sidAdd"><option value="">➕ انتخاب دانش‌آموز از لیست…</option>${ph.filter(q=>!d.sids.includes(q.id)).map(q=>`<option value="${q.id}">${E(q.n)}${csN(q)?' — '+csN(q):''}</option>`).join('')}</select>`:'<p class="m">ابتدا از بخش «دانش‌آموزان» دانش‌آموزی اضافه کنید (انتخاب دانش‌آموز اختیاری است).</p>'}
  <div class="row"><div><label class="f">پایه *</label><select data-f="grade"><option value="">انتخاب پایه…</option>${(CGR.includes(d.grade)||!d.grade?CGR:[d.grade].concat(CGR)).map(g=>`<option value="${E(g)}"${d.grade==g?' selected':''}>${E(g)}</option>`).join('')}</select></div><div><label class="f">درس *</label><select data-f="subj"><option value="">انتخاب درس…</option>${(CSB.includes(d.subj)||!d.subj?CSB:[d.subj].concat(CSB)).map(g=>`<option value="${E(g)}"${d.subj==g?' selected':''}>${E(g)}</option>`).join('')}</select></div></div>
@@ -674,7 +679,22 @@ function vRpl(){const ctx=VP.ctx||'priv',L=rpList(ctx),ttl=ctx=='all'?'همه‌
 function vRpEdit(){const d=D,sl=S.sl.find(x=>x.id==d.slid),ids=sl?(sl.sids||[]):[],L=S.st.filter(s=>ids.includes(s.id)||s.id==d.sid||(d.ctx=='priv'||d.ctx=='grp'?(inC(s,'priv')||inC(s,'grp')):inC(s,d.ctx)));
  return top(isPv(d.ctx)?(d._new?'گزارش عملکرد جدید':'ویرایش گزارش عملکرد'):(d._new?'کارنامه جدید':'ویرایش کارنامه'),CRS[d.ctx=='grp'?'priv':d.ctx].n)+`<div class="k"><label class="f">دانش‌آموز</label>${L.length?sidSel(L,d.sid):'<p class="m">ابتدا در «دانش‌آموزان» دانش‌آموزی از همین دوره اضافه کنید.</p>'}
  <div class="row"><div><label class="f">تاریخ</label><input class="dpi" readonly inputmode="none" data-a="dpo:date" data-f="date" value="${E(fd(d.date))}" placeholder="📅 انتخاب از تقویم"></div><div><label class="f">جلسه یا موضوع</label><input data-f="title" value="${E(d.title)}" placeholder="مثلاً جلسه ۵"></div></div>
- <label class="f">درس</label>${(()=>{const cs=[...new Set(S.rp.map(x=>String(x.subj||'').trim()).filter(Boolean).concat(d.subj?[String(d.subj).trim()]:[]))].filter(x=>!SUBJ.includes(x)),pn=d.sid&&d.subj?S.rp.filter(x=>x.id!=d.id&&sameLesson(x,d)&&jn(x.date)<=jn(d.date)).length:0;return`<select id="subjSel"><option value="">انتخاب درس از لیست…</option>${SUBJ.filter(x=>x!='سایر').concat(cs).map(x=>`<option value="${E(x)}"${sjKey(x)==sjKey(d.subj)?' selected':''}>${E(x)}</option>`).join('')}<option value="__new">➕ درس دیگر…</option></select>${d.subj&&d.sid?`<p class="m">${pn?fd(pn)+' جلسه‌ی قبلی از «'+E(d.subj)+'» برای این دانش‌آموز ثبت شده؛ نمودارها فقط از همین درس ساخته می‌شود.':'این اولین گزارش «'+E(d.subj)+'» برای این دانش‌آموز است؛ نمودارها فقط از همین درس ساخته می‌شود.'}</p>`:''}`})()}
+ <label class="f">درس</label>${(()=>{const cs=[...new Set(S.rp.map(x=>String(x.subj||'').trim()).filter(Boolean).concat(d.subj?[String(d.subj).trim()]:[]))].filter(x=>!SUBJ.includes(x)),pn=d.sid&&d.subj?S.rp.filter(x=>x.id!=d.id&&sameLesson(x,d)&&jn(x.date)<=jn(d.date)).length:0;return`<select id="subjSel"><option value="">انتخاب درس از لیست…</option>${SUBJ.filter(x=>x!='سایر').concat(cs).map(x=>`<option value="${E(x)}"${sjKey(x)==sjKey(d.subj)?' selected':''}>${E(x)}</option>`).join('')}<option value="__new">➕ درس دیگر…</option></select>${d.subj&&d.sid?(function(){
+  const prev=S.rp.filter(x=>x.id!=d.id&&sameLesson(x,d)&&jn(x.date)<=jn(d.date)).sort((a,b)=>jn(b.date)-jn(a.date)||(b.ts||0)-(a.ts||0));
+  let h=`<p class="m">${prev.length?fd(prev.length)+' جلسه‌ی قبلی از «'+E(d.subj)+'» برای این دانش‌آموز ثبت شده؛ نمودارها فقط از همین درس ساخته می‌شود.':'این اولین گزارش «'+E(d.subj)+'» برای این دانش‌آموز است؛ نمودارها فقط از همین درس ساخته می‌شود.'}</p>`;
+  if(prev.length){
+    h+=`<details style="margin:8px 0 4px;border:1.5px solid var(--l);border-radius:14px;padding:8px 12px;background:#f8fafc"><summary style="font-weight:800;cursor:pointer;color:var(--a)">📜 سابقه گزارش‌های قبلی (${fd(prev.length)} جلسه)</summary><div style="margin-top:8px;max-height:280px;overflow:auto">`;
+    prev.forEach(r=>{
+      const l=LV(r.sc);
+      h+=`<div style="padding:8px 0;border-bottom:1px dashed var(--l)"><div class="row" style="gap:8px;align-items:center"><span class="sc n" style="background:${l.b};color:${l.c};font-size:13px">${fd(r.sc)}</span><div style="flex:1"><b style="font-size:14px">${dsh(r.date)}${r.title?' • '+E(r.title):''}</b><div class="m">${l.t}</div></div></div>`;
+      if(r.str)h+=`<div class="m" style="margin-top:2px">✅ ${E(String(r.str).slice(0,120))}${String(r.str).length>120?'…':''}</div>`;
+      if(r.wk)h+=`<div class="m">📝 ${E(String(r.wk).slice(0,120))}${String(r.wk).length>120?'…':''}</div>`;
+      h+=`</div>`;
+    });
+    h+=`</div></details>`;
+  }
+  return h;
+})():''}`})()}
  ${isPv(d.ctx)?`<label class="f">میزان تسلط بر محتوای آموزشی: <b id="scv"></b></label><div id="acalc" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.9;color:#1e3a8a"></div><div id="scman"><div class="m">با نوشتن نقاط قوت و موارد نیازمند تمرین در کادرهای پایین، درصد تسلط خودکار محاسبه می‌شود. تا آن موقع می‌توانید دستی تنظیم کنید.</div><input type="range" min="0" max="100" step="5" data-f="scp" value="${Math.round(d.sc*5)}"></div>`:`<label class="f">نمره عملکرد: <b id="scv"></b></label><input type="range" min="0" max="20" step="0.5" data-f="sc" value="${d.sc}">`}<div class="row"><span class="m" id="lvt"></span></div></div>
  <div class="k"><h3>${isPv(d.ctx)?'میزان تسلط دروس به درصد (اختیاری)':'نمره دروس (اختیاری)'}</h3>${(d.rows||[]).map((r,i)=>`<div class="row"><input data-f="rows.${i}.s" value="${E(r.s)}" placeholder="درس"><input data-f="rows.${i}.v" inputmode="decimal" value="${E(isPv(d.ctx)?(r.v===''||r.v==null?'':fd(Math.round(+r.v*50)/10)):fd(r.v))}" placeholder="${isPv(d.ctx)?'درصد':'نمره'}" style="flex:0 0 90px"><button class="bt r s n" data-a="rowDel:${i}">✕</button></div>`).join('')}<button class="bt g s" data-a="rowAdd">➕ افزودن درس</button></div>
  <div class="k"><label class="f">✅ نقاط قوت (هر مورد در یک خط)</label><textarea data-f="str" placeholder="مثلاً تسلط خوب بر مبحث کسرها">${E(d.str)}</textarea>
@@ -1027,16 +1047,29 @@ const PCG=()=>CRS[PC].n.replace('پشتیبان ','');
 const PAY_MONS=[['azar','آذر'],['dey','دی'],['bahman','بهمن'],['esfand','اسفند'],['farvardin','فروردین'],['ordibehesht','اردیبهشت']];
 function pcP(c){c=isSup(c)?c:'p7';const o=S[c]=(S[c]&&typeof S[c]=='object')?S[c]:{};
  const old=Array.isArray(o.per)?o.per.slice():[];
- const byId={},byNm={};old.forEach(p=>{if(p&&p.id)byId[p.id]=p;const n=String(p&&p.name||'');PAY_MONS.forEach(([id,nm])=>{if(n.includes(nm))byNm[id]=p})});
- o.per=PAY_MONS.map(([id,nm])=>{const p=byId[id]||byNm[id]||(id==='azar'&&(byId.p1||byId[c+'_1']))||{id,name:nm,fee:0,pay:{}};p.id=id;p.name=nm;if(!p.pay||typeof p.pay!='object')p.pay={};return p});
- if(!o.per.some(x=>x.id==o.cur))o.cur='azar';
+ const byId={},byNm={},custom=[];
+ old.forEach(p=>{if(!p||!p.id)return;byId[p.id]=p;const n=String(p.name||'');
+  let matched=0;PAY_MONS.forEach(([id,nm])=>{if(n.includes(nm)||p.id===id){byNm[id]=p;matched=1}});
+  if(!matched&&!PAY_MONS.some(([id])=>id===p.id))custom.push(p)});
+ const base=PAY_MONS.map(([id,nm])=>{const p=byId[id]||byNm[id]||(id==='azar'&&(byId.p1||byId[c+'_1']))||{id,name:nm,fee:0,pay:{}};
+  p.id=id;if(!p.name)p.name=nm;if(!p.pay||typeof p.pay!='object')p.pay={};return p});
+ const seen=new Set(base.map(x=>x.id));
+ custom.forEach(p=>{if(!seen.has(p.id)){if(!p.pay||typeof p.pay!='object')p.pay={};base.push(p);seen.add(p.id)}});
+ o.per=base;
+ if(!o.per.some(x=>x.id==o.cur))o.cur=(o.per[0]&&o.per[0].id)||'azar';
  return o}
 function p7P(){return pcP(PC)}
 const pnIdx=()=>p7P().per.findIndex(x=>x.id==p7Cur()),pnPath=k=>String(k).startsWith('sg')?'info.pn_'+k:PC+'.per.'+pnIdx()+'.pn_'+k,pnGet=k=>{if(String(k).startsWith('sg'))return String(S.info['pn_'+k]||'');const x=p7P().per[pnIdx()]||{};return String(x['pn_'+k]!=null?x['pn_'+k]:((k=='jam'&&PC=='p7'&&p7Cur()==p7F())?(S.info.portalName||''):''))},p7Cur=()=>p7P().cur,p7F=()=>p7P().per[0].id,p7Nm=()=>(p7P().per.find(x=>x.id==p7Cur())||{name:''}).name,
- inPS=(s,c)=>true,inP7=s=>true,
- gpIn=g=>!isSup(g.c)||(g.per||pcP(g.c).per[0].id)==pcP(g.c).cur,evPerOf=x=>x.per||pcP('p7').per[0].id,inEvP=x=>true,evInC=x=>true;
+ inPS=(s,c)=>true,inP7=s=>{
+  const cur=p7Cur(),first=p7F();
+  const p=s&&(s.p7ps||s.pers||s.per);
+  if(p==null||p===''||(Array.isArray(p)&&!p.length))return cur===first;
+  if(Array.isArray(p))return p.map(String).includes(String(cur));
+  return String(p)===String(cur);
+},
+ gpIn=g=>!isSup(g.c)||(g.per||pcP(g.c).per[0].id)==pcP(g.c).cur,evPerOf=x=>x.per||pcP(x.c||PC||'p7').per[0].id,inEvP=x=>evPerOf(x)==pcP(x.c||PC||'p7').cur,evInC=x=>true;
 const p7MonNow=()=>MON[+tdy().split('/')[1]-1],p7IsNow=x=>{const o=p7P(),m=p7MonNow(),L=o.per.filter(q=>String(q.name).includes(m));return L.length&&L[L.length-1].id==x.id};
-function p7PerBar(){const o=p7P();return`<div class="pb"><label class="pbl" for="p7PerSel">📅 نام دوره</label><select id="p7PerSel">${o.per.map(x=>`<option value="${E(x.id)}"${x.id==o.cur?' selected':''}>${E(x.name)}${p7IsNow(x)?' — جاری':''}</option>`).join('')}</select><button class="pbi" data-a="p7Ren" title="تغییر نام دوره" aria-label="تغییر نام دوره">✏️</button><button class="pbn" data-a="p7New">➕ ثبت‌نام دوره جدید</button></div>`}
+function p7PerBar(){const o=p7P();return`<div class="pb pb2"><div class="pb-right"><label class="pbl" for="p7PerSel">نام دوره</label><select id="p7PerSel" class="pb-sel-blue">${o.per.map(x=>`<option value="${E(x.id)}"${x.id==o.cur?' selected':''}>${E(x.name)}${p7IsNow(x)?' — جاری':''}</option>`).join('')}</select><button class="pbi" data-a="p7Ren" title="تغییر نام دوره" aria-label="تغییر نام دوره">✏️</button></div><button class="pbn" data-a="p7New">➕ ایجاد دوره</button></div>`}
 /* ===== تب «نتایج آزمون جامع» (ادغام ارزیابی + نتایج): ثبت نتایج / گزارش عملکرد ===== */
 function jamResTab(L){let h='';
  if(!L.length)return h+'<div class="emp">دانش‌آموزی در این دوره ثبت نشده است. از تب «دانش‌آموزان دوره» اضافه کنید.</div>';
@@ -1092,7 +1125,7 @@ if(t.id=='pgStuAdd'&&t.value){const g=S.pg&&S.pg.find(x=>x.id==t.dataset.g);if(g
 if(t.id=='gStuAdd'&&t.value&&D&&D._grid){const sid=t.value;D._sids=D._sids||[];if(!D._sids.includes(sid)){D._sids.push(sid);const k=D.k;D.m[sid]=k=='jam'?{r:(D.subs||[]).map(()=>({p:''}))}:k=='pro'?{sc:'',str:'',wk:'',hw:''}:{qv:'',av:'',str:'',wk:'',hw:''}}render()}});
 function vCourse(){if(VP&&isSup(VP.c))PC=VP.c;if(VP&&VP.sec=='mok')VP.sec='pro';if(D&&D._sgx&&isSup(VP.c)){const g0=pgOf(VP.sec);if(D.xd&&g0){if(!(g0.extra=g0.extra||[]).some(x=>x.k==D.xd))g0.extra.push({id:uid(),k:D.xd,s:'16:00',e:'17:00'});const r0=(g0.ss||{})[D.xd];if(r0&&r0.sv){delete r0.sv;toast('✓ این جلسه قبلاً ذخیره شده بود؛ برای ویرایش دوباره باز شد')}else toast('✓ جلسه ثبت شد');VP.pgt='new';VP.sess=D.xd;VP.sgPs='';save()}D=null}const c=VP.c,p7=isSup(c),sec=p7?(VP.sec||(VP.tab=='pl'?'plan':'jam')):'',tb=p7?(sec=='stu'?'stu':sec=='plan'?'pl':sec=='jam'?'res':'ev'):(VP.tab||'pl'),L=S.st.filter(s=>inC(s,c)&&(!p7||inP7(s)));let h=top(CRS[c].n,fd(L.length)+' دانش‌آموز');
  {const MS={plan:'برنامه مطالعاتی',jam:'آزمون جامع',pro:'آزمون پیشرفت تحصیلی',pay:'پرداخت',stu:'دانش‌آموزان دوره'},T7=[['res','📊','نتایج آزمون جامع'],['pl','📚','برنامه مطالعاتی']],T8=[['pl','📚','برنامه مطالعاتی'],['stu','🧑‍🎓','دانش‌آموزان'],['rp','📝','کارنامه'],['gr','📊','گزارش عمومی']],TT=p7?T7:T8;
- h+=`<div class="p7h">`+(p7&&!VP.pgw?`<div class="seg">${Object.keys(MS).map(x=>`<button class="${sec==x?'on':''}" data-a="csec:${x}"><span class="si">${x=='pay'?'💰':x=='stu'?'🧑‍🎓':x=='plan'?'📚':EVK[x].i}</span><span>${MS[x]}</span></button>`).join('')}</div>`:'')+((!p7)?`<div class="ut">${TT.map(t=>`<button class="${tb==t[0]?'on':''}" data-a="ctab:${t[0]}"><span class="ti">${t[1]}</span><span>${t[2]}</span></button>`).join('')}</div>`:'')+`</div>`}
+ h+=`<div class="p7h">`+(p7&&!VP.pgw?p7PerBar():'')+(p7&&!VP.pgw?`<div class="seg">${Object.keys(MS).map(x=>`<button class="${sec==x?'on':''}" data-a="csec:${x}"><span class="si">${x=='pay'?'💰':x=='stu'?'🧑‍🎓':x=='plan'?'📚':EVK[x].i}</span><span>${MS[x]}</span></button>`).join('')}</div>`:'')+((!p7)?`<div class="ut">${TT.map(t=>`<button class="${tb==t[0]?'on':''}" data-a="ctab:${t[0]}"><span class="ti">${t[1]}</span><span>${t[2]}</span></button>`).join('')}</div>`:'')+`</div>`}
  if(p7&&sec=='pay')h+=p7PayTab(L);
  else if(p7&&sec!='jam'&&sec!='stu'&&sec!='plan')h+=pgTab(sec,L);
  else if(tb=='res'&&p7)h+=jamResTab(L);
@@ -1281,7 +1314,7 @@ if(k=='tkT'){const x=S.tk.find(q=>q.id==a[1]);if(!x)return;if(x.rep&&a[2]){x.dm=
  if(k=='evImg')return evSend(a[1]);
  if(k=='evAll')return evSendAll(a[1]);
  if(k=='evSave'){D.date=nd(D.date);if(!okd(D.date))return toast('تاریخ را از تقویم انتخاب کنید.');if(D.k=='jam'){const R=D.rows.filter(r=>String(r.s).trim()).map(r=>({s:r.s.trim(),ok:+nd(r.ok)||0,bad:+nd(r.bad)||0,bl:+nd(r.bl)||0}));if(!R.some(r=>r.ok+r.bad+r.bl>0))return toast('تعداد سوال‌های حداقل یک درس را وارد کنید.');D.rows=R}
-  D.ts=Date.now();delete D._new;const i=S.ev.findIndex(x=>x.id==D.id);if(i>=0)S.ev[i]=D;else S.ev.push(D);save();const e=D;D=null;if(a[1]=='1'){back();setTimeout(()=>evSend(e.id),60);return}toast('✓ ذخیره شد');return back()}
+  D.ts=Date.now();if(isSup(PC)&&!D.per)D.per=p7Cur();D.c=D.c||PC;delete D._new;const i=S.ev.findIndex(x=>x.id==D.id);if(i>=0)S.ev[i]=D;else S.ev.push(D);save();const e=D;D=null;if(a[1]=='1'){back();setTimeout(()=>evSend(e.id),60);return}toast('✓ ذخیره شد');return back()}
  if(k=='p7PaySt'){const o=p7Per();o.pay=o.pay||{};const q=o.pay[a[1]]=o.pay[a[1]]||{};q.st=a[2];const f=p7Fee();if(a[2]=='f'&&f>0)q.paid=f;if(a[2]=='u')q.paid=0;if(q.paid>0&&!q.d)q.d=tdy();save();const y=scrollY;render();scrollTo(0,y);return}
  if(k=='pgNew'){const g=pgOf(a[1]);if(!g)return;const subs=proSubs();let subj=VP.subj||subs[0]||'ریاضی';
   if(!subj)return toast('ابتدا درس را از لیست بالا انتخاب کنید.');
@@ -1315,7 +1348,7 @@ if(k=='pvAcNew'){const s0=stOf(a[1])||{};D={_new:1,id:uid(),sl:'',d:tdy(),t:'ک�
 if(k=='slNewFor'){const f0=(mv||wk==0)?tdy():dadd(wkStart(tdy()),wk*7),s0=stOf(a[1])||{};D={_new:1,id:uid(),t:'',grade:s0.grade||'',subj:'',kind:'priv',sids:[a[1]],rep:'w',d:wdi(f0),s:'16:00',e:'17:00',place:'',fee:'',date:'',from:f0};return go('slEdit')}
 if(k=='slNew'){const f0=(mv||wk==0)?tdy():dadd(wkStart(tdy()),wk*7);D={_new:1,id:uid(),t:'',grade:'',subj:'',kind:'priv',sids:[],rep:'w',d:wdi(f0),s:'16:00',e:'17:00',place:'',fee:'',date:'',from:f0};return go('slEdit')}
  if(k=='slEdit'){D=clone(S.sl.find(x=>x.id==a[1]));if(a[2]&&D.rep=='o'){}D.sids=D.sids||[];return go('slEdit')}
- if(k=='slSave'){D.fee=Math.round(parseFloat(nd(D.fee).replace(/[^\d.]/g,''))||0);if(!D.grade)return toast('پایه را انتخاب کنید.');if(!D.subj)return toast('درس را انتخاب کنید.');D.t=D.subj+' '+D.grade;S.ac.forEach(e=>{if(e.sl==D.id)e.t=D.t});if(!(D.fee>0))return toast('هزینه‌ی هر جلسه را وارد کنید.');if(!D.s||!D.e||tm(D.e)<=tm(D.s))return toast('ساعت پایان باید بعد از ساعت شروع باشد.');
+ if(k=='slSave'){D.fee=Math.round(parseFloat(nd(D.fee).replace(/[^\d.]/g,''))||0);if(!D.grade)return toast('پایه را انتخاب کنید.');if(!D.subj)return toast('درس را انتخاب کنید.');D.t=(String(D.t||'').trim())||(D.subj+' '+D.grade);S.ac.forEach(e=>{if(e.sl==D.id)e.t=D.t});if(!(D.fee>0))return toast('هزینه‌ی هر جلسه را وارد کنید.');if(!D.s||!D.e||tm(D.e)<=tm(D.s))return toast('ساعت پایان باید بعد از ساعت شروع باشد.');
   if(D.rep=='o'){D.date=nd(D.date);if(!okd(D.date))return toast('تاریخ را مثل ۱۴۰۵/۹/۱۰ بنویسید.');D.d=wdi(D.date)}else{D.from=nd(D.from||'');if(!okd(D.from))return toast('تاریخ آغاز کلاس را از تقویم انتخاب کنید.')}
   const oth=S.sl.filter(x=>x.id!=D.id&&(D.rep=='o'?(x.rep=='o'?x.date==D.date:x.d==wdi(D.date)):(x.rep=='o'?wdi(x.date)==D.d:x.d==D.d))&&tm(x.s)<tm(D.e)&&tm(D.s)<tm(x.e));
   if(oth.length&&!confirm('این ساعت با «'+oth[0].t+'» ('+fd(oth[0].s)+' تا '+fd(oth[0].e)+') هم‌پوشانی دارد. باز هم ذخیره شود؟'))return;
@@ -1327,7 +1360,17 @@ if(k=='slNew'){const f0=(mv||wk==0)?tdy():dadd(wkStart(tdy()),wk*7);D={_new:1,id
  if(k=='stNew'){D={_new:1,id:uid(),n:'',course:a[1]||'priv',courses:[a[1]||'priv'],grade:a[1]=='p6'?'ششم':a[1]=='p7'?'هفتم':a[1]=='p8'?'هشتم':a[1]=='p9'?'نهم':'',parent:'',phone:'',eitaa:'',note:'',_ctx:ctxOf()};return go('stEdit')}
  if(k=='stEdit'){D=clone(stOf(a[1]));D.courses=cl(D).slice();D._ctx=ctxOf();return go('stEdit')}
  if(k=='tgc'){let L=cl(D).slice();const i=L.indexOf(a[1]);if(i>=0){if(L.length>1)L.splice(i,1)}else L.push(a[1]);const K=Object.keys(CRS);L.sort((x,y)=>K.indexOf(x)-K.indexOf(y));D.courses=L;D.course=L[0];return render()}
- if(k=='stSave'){delete D._ctx;D.courses=cl(D);D.course=D.courses[0]||'priv';if(!D.n.trim())return toast('نام دانش‌آموز را بنویسید.');D.nid=nd(String(D.nid||'')).replace(/\D/g,'');if(D.nid&&D.nid.length!=10)return toast('کد ملی باید ۱۰ رقم باشد.');if(D.nid&&S.st.some(x=>x.id!=D.id&&nidOf(x)==D.nid&&cl(x).some(c=>cl(D).includes(c))))return toast('این کد ملی برای دانش‌آموز دیگری ثبت شده است.');if(D._new&&!D.p7ps&&SUP.some(c=>cl(D).includes(c)))D.p7ps=SUP.filter(c=>cl(D).includes(c)).map(c=>pcP(c).cur);delete D._new;const i=S.st.findIndex(x=>x.id==D.id);if(i>=0)S.st[i]=D;else S.st.push(D);save();D=null;toast('✓ ذخیره شد');return back()}
+ if(k=='stSave'){delete D._ctx;D.courses=cl(D);D.course=D.courses[0]||'priv';if(!D.n.trim())return toast('نام دانش‌آموز را بنویسید.');D.nid=nd(String(D.nid||'')).replace(/\D/g,'');if(D.nid&&D.nid.length!=10)return toast('کد ملی باید ۱۰ رقم باشد.');if(D.nid&&S.st.some(x=>x.id!=D.id&&nidOf(x)==D.nid&&cl(x).some(c=>cl(D).includes(c))))return toast('این کد ملی برای دانش‌آموز دیگری ثبت شده است.');if(SUP.some(c=>cl(D).includes(c))){
+    D.p7ps=Array.isArray(D.p7ps)?D.p7ps.slice():(D.p7ps?[D.p7ps]:[]);
+    if(D._new||!D.p7ps.length){
+      const curs=SUP.filter(c=>cl(D).includes(c)).map(c=>pcP(c).cur);
+      curs.forEach(id=>{if(!D.p7ps.map(String).includes(String(id)))D.p7ps.push(id)});
+    }else if(isSup(PC)&&cl(D).includes(PC)){
+      const cur=pcP(PC).cur;
+      if(cur&&!D.p7ps.map(String).includes(String(cur)))D.p7ps.push(cur);
+    }
+  }
+  delete D._new;const i=S.st.findIndex(x=>x.id==D.id);if(i>=0)S.st[i]=D;else S.st.push(D);save();D=null;toast('✓ ذخیره شد');return back()}
  if(k=='stDel'){const cx=D._ctx,gr=cx=='priv'?['priv','grp']:[cx],rs=stOf(D.id);if(cx&&rs&&cl(rs).some(c=>!gr.includes(c))){if(!confirm('«'+D.n+'» فقط از این بخش حذف شود؟ (در بخش‌های دیگر می‌ماند)'))return;const id=D.id;rs.courses=cl(rs).filter(c=>!gr.includes(c));rs.course=rs.courses[0];if(cx=='priv')S.sl.forEach(x=>x.sids=(x.sids||[]).filter(q=>q!=id));S.rp=S.rp.filter(x=>!(x.sid==id&&(cx=='priv'?(x.ctx=='priv'||x.ctx=='grp'):x.ctx==cx)));save();D=null;return back()}if(!confirm('«'+D.n+'» با همه‌ی کارنامه‌ها و برنامه‌هایش حذف شود؟'))return;const id=D.id;S.st=S.st.filter(x=>x.id!=id);S.rp=S.rp.filter(x=>x.sid!=id);S.ev=S.ev.filter(x=>x.sid!=id);S.pl=S.pl.filter(x=>x.sid!=id);S.gp.forEach(g=>{for(const q in (g.done||{}))g.done[q]=g.done[q].filter(z=>z!=id)});S.sl.forEach(x=>x.sids=(x.sids||[]).filter(q=>q!=id));save();D=null;return back()}
  if(k=='newrp')return startRp(a[1],a.slice(2,-1).join(':'),a[a.length-1],VP.ctx&&VP.ctx!='all'?VP.ctx:(VP.c||null));
  if(k=='rpEdit'){D=clone(S.rp.find(x=>x.id==a[1]));D.rows=D.rows||[];return go('rpEdit',{})}
