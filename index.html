@@ -1060,7 +1060,22 @@ function pcP(c){c=isSup(c)?c:'p7';const o=S[c]=(S[c]&&typeof S[c]=='object')?S[c
  return o}
 function p7P(){return pcP(PC)}
 const pnIdx=()=>p7P().per.findIndex(x=>x.id==p7Cur()),pnPath=k=>String(k).startsWith('sg')?'info.pn_'+k:PC+'.per.'+pnIdx()+'.pn_'+k,pnGet=k=>{if(String(k).startsWith('sg'))return String(S.info['pn_'+k]||'');const x=p7P().per[pnIdx()]||{};return String(x['pn_'+k]!=null?x['pn_'+k]:((k=='jam'&&PC=='p7'&&p7Cur()==p7F())?(S.info.portalName||''):''))},p7Cur=()=>p7P().cur,p7F=()=>p7P().per[0].id,p7Nm=()=>(p7P().per.find(x=>x.id==p7Cur())||{name:''}).name,
- inPS=(s,c)=>true,inP7=s=>{
+ function p7HasPer(s,perId){
+  const p=s&&(s.p7ps||s.pers||s.per);
+  if(p==null||p===''||(Array.isArray(p)&&!p.length))return false;
+  if(Array.isArray(p))return p.map(String).includes(String(perId));
+  return String(p)===String(perId);
+}
+function p7Enroll(s,perId){
+  s.p7ps=Array.isArray(s.p7ps)?s.p7ps.slice():(s.p7ps?[s.p7ps]:[]);
+  if(!s.p7ps.map(String).includes(String(perId)))s.p7ps.push(perId);
+  if(!cl(s).includes(PC)){s.courses=cl(s).concat([PC]);s.course=s.courses[0]}
+}
+function p7Unenroll(s,perId){
+  if(!s)return;
+  s.p7ps=Array.isArray(s.p7ps)?s.p7ps.filter(x=>String(x)!==String(perId)):(s.p7ps&&String(s.p7ps)!==String(perId)?[s.p7ps]:[]);
+}
+inPS=(s,c)=>true,inP7=s=>{
   const cur=String(p7Cur()),first=String(p7F());
   // دوره پیش‌فرض (آذر): همه دانش‌آموزان این دوره پشتیبانی دیده می‌شوند
   if(cur===first||cur==='azar')return true;
@@ -1076,7 +1091,7 @@ const pnIdx=()=>p7P().per.findIndex(x=>x.id==p7Cur()),pnPath=k=>String(k).starts
   return String(x.per)===cur;
 },evInC=x=>true;
 const p7MonNow=()=>MON[+tdy().split('/')[1]-1],p7IsNow=x=>{const o=p7P(),m=p7MonNow(),L=o.per.filter(q=>String(q.name).includes(m));return L.length&&L[L.length-1].id==x.id};
-function p7PerBar(){const o=p7P();return`<div class="pb pb2"><div class="pb-right"><label class="pbl" for="p7PerSel">نام دوره</label><select id="p7PerSel" class="pb-sel-blue">${o.per.map(x=>`<option value="${E(x.id)}"${x.id==o.cur?' selected':''}>${E(x.name)}${p7IsNow(x)?' — جاری':''}</option>`).join('')}</select><button class="pbi" data-a="p7Ren" title="تغییر نام دوره" aria-label="تغییر نام دوره">✏️</button></div><button class="pbn" data-a="p7New">➕ ایجاد دوره</button><button class="bt s" style="height:46px;margin:0;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:0;border-radius:14px;font-weight:800;padding:0 14px;white-space:nowrap" data-a="p7CopySt">📋 کپی دانش‌آموزان از دوره دیگر</button></div>`}
+function p7PerBar(){const o=p7P();return`<div class="pb pb2"><div class="pb-right"><label class="pbl" for="p7PerSel">نام دوره</label><select id="p7PerSel" class="pb-sel-blue">${o.per.map(x=>`<option value="${E(x.id)}"${x.id==o.cur?' selected':''}>${E(x.name)}${p7IsNow(x)?' — جاری':''}</option>`).join('')}</select><button class="pbi" data-a="p7Ren" title="تغییر نام دوره" aria-label="تغییر نام دوره">✏️</button></div><button class="pbn" data-a="p7New">➕ ایجاد دوره</button></div>`}
 /* ===== تب «نتایج آزمون جامع» (ادغام ارزیابی + نتایج): ثبت نتایج / گزارش عملکرد ===== */
 function jamResTab(L){let h='';
  if(!L.length)return h+'<div class="emp">دانش‌آموزی در این دوره ثبت نشده است. از تب «دانش‌آموزان دوره» اضافه کنید.</div>';
@@ -1138,7 +1153,28 @@ function vCourse(){if(VP&&isSup(VP.c))PC=VP.c;if(VP&&VP.sec=='mok')VP.sec='pro';
  else if(tb=='res'&&p7)h+=jamResTab(L);
  else if(tb=='pl')h+=gpTab(c);
  else if(tb=='gr')h+=grBody(c);
- else if(tb=='stu'){h+=`<div class="ch"><div><b>🧑‍🎓 ${p7?'دانش‌آموزان دوره':'دانش‌آموزان'}</b><div class="m">${fd(L.length)} دانش‌آموز ثبت‌شده</div></div><button class="bt s ng" data-a="stNew:${c}">➕ دانش‌آموز جدید</button></div>`;h+=L.length?'<div class="stg">'+L.map(s=>`<div class="stc">${av(s,48)}<div class="x"><b>${E(s.n)}</b>${gpLine(s)}</div><button class="bt s g" data-a="stEdit:${s.id}">✏️ ویرایش</button></div>`).join('')+'</div>':'<div class="emp">دانش‌آموزی در این دوره ثبت نشده است.</div>'}
+ else if(tb=='stu'){
+  if(p7){
+    const cur=p7Cur(),first=p7F(),isDef=(String(cur)===String(first)||cur==='azar');
+    // enrolled in current period
+    const active=S.st.filter(s=>inC(s,c)&&inP7(s));
+    // candidates: other p7 students not enrolled in current (from previous periods)
+    const cand=S.st.filter(s=>inC(s,c)&&!inP7(s));
+    h+=`<div class="ch"><div><b>🧑‍🎓 دانش‌آموزان دوره</b><div class="m">${fd(active.length)} نفر ثبت‌نام‌شده در «${E(p7Nm())}»</div></div><button class="bt s ng" data-a="stNew:${c}">➕ دانش‌آموز جدید</button></div>`;
+    if(active.length){
+      h+='<div class="stg">'+active.map(s=>`<div class="stc" style="border:2px solid #22c55e;background:linear-gradient(135deg,#f0fdf4,#fff)"><div style="position:relative">${av(s,48)}<span style="position:absolute;bottom:-2px;left:-2px;background:#22c55e;color:#fff;border-radius:999px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;border:2px solid #fff">✓</span></div><div class="x"><b>${E(s.n)}</b>${gpLine(s)}<div class="m" style="color:#15803d;font-weight:700">ثبت‌نام فعال در این دوره</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="bt s g" data-a="stEdit:${s.id}">✏️</button>${isDef?'':`<button class="bt s r" data-a="p7Off:${s.id}" title="لغو ثبت‌نام از این دوره">✕</button>`}</div></div>`).join('')+'</div>';
+    } else {
+      h+='<div class="emp">هنوز کسی در این دوره ثبت‌نام نشده. از کارت‌های خاکستری زیر تیک بزنید یا دانش‌آموز جدید اضافه کنید.</div>';
+    }
+    if(cand.length){
+      h+=`<div style="margin:16px 0 8px"><b style="font-size:16px;color:#64748b">دانش‌آموزان دوره‌های قبلی</b><div class="m">با زدن تیک ثبت‌نام، به دوره «${E(p7Nm())}» اضافه می‌شوند و در همه تب‌ها فعال می‌گردند.</div></div>`;
+      h+='<div class="stg">'+cand.map(s=>`<div class="stc" style="opacity:.78;filter:grayscale(.85);background:#f1f5f9;border:2px dashed #94a3b8"><div style="position:relative">${av(s,48)}</div><div class="x"><b style="color:#64748b">${E(s.n)}</b>${gpLine(s)}<div class="m">ثبت‌نام‌نشده در این دوره</div></div><button class="bt s" style="background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:0;font-weight:800;min-width:110px" data-a="p7On:${s.id}">☑ ثبت‌نام</button></div>`).join('')+'</div>';
+    }
+  } else {
+    h+=`<div class="ch"><div><b>🧑‍🎓 دانش‌آموزان</b><div class="m">${fd(L.length)} دانش‌آموز ثبت‌شده</div></div><button class="bt s ng" data-a="stNew:${c}">➕ دانش‌آموز جدید</button></div>`;
+    h+=L.length?'<div class="stg">'+L.map(s=>`<div class="stc">${av(s,48)}<div class="x"><b>${E(s.n)}</b>${gpLine(s)}</div><button class="bt s g" data-a="stEdit:${s.id}">✏️ ویرایش</button></div>`).join('')+'</div>':'<div class="emp">دانش‌آموزی در این دوره ثبت نشده است.</div>';
+  }
+}
  else if(tb=='pl'){const P=S.pl.filter(p=>stOf(p.sid)&&inC(stOf(p.sid),c)).sort((a,b)=>b.ts-a.ts);h+=P.length?P.map(p=>`<div class="k"><div class="row"><div><b>${E(p.title||'برنامه مطالعاتی')}</b><div class="m">${E(stN(p.sid))} • از ${dsh(p.from)}</div></div><b class="n" style="color:var(--a)">${fd(plProg(p))}٪</b></div><div class="pg"><i style="width:${plProg(p)}%"></i></div><button class="bt s" data-a="plView:${p.id}">📋 باز کردن و تیک زدن</button>${mvrB('rep:'+p.id+':w')}<button class="bt s g" data-a="plEdit:${p.id}">✏️</button></div>`).join(''):'<div class="emp">هنوز برنامه‌ای نساخته‌اید. روی «برنامه جدید» بزنید.</div>';h+=`<button class="fab" data-a="plNew:">➕ برنامه جدید</button>`}
  else{const R=rpList(c);h+=R.length?R.map(r=>{const l=LV(r.sc);return`<div class="k"><div class="row"><span class="sc n" style="background:${l.b};color:${l.c}">${fd(r.sc)}</span><div><b>${E(stN(r.sid))}</b><div class="m">${dsh(r.date)}${r.title?' • '+E(r.title):''}</div><span class="bdg" style="background:${l.b};color:${l.c}">${l.t}</span> ${r.sent?'<span class="m">✓ ارسال‌شده</span>':''}</div></div>${mvrB('rpSend:'+r.id)}<button class="bt s g" data-a="rpEdit:${r.id}">✏️</button><button class="bt s r" data-a="rpDel:${r.id}">🗑</button></div>`}).join(''):'<div class="emp">کارنامه‌ای برای این دوره ساخته نشده است.</div>';h+=`<button class="fab" data-a="newrp:${c}:${tdy()}:">➕ کارنامه جدید</button>`}
  return h}
@@ -1283,33 +1319,9 @@ if(k=='tkT'){const x=S.tk.find(q=>q.id==a[1]);if(!x)return;if(x.rep&&a[2]){x.dm=
  if(k=='pgAllCards'){return pgAllCards()}
  if(k=='p7AddMon'){const n=(prompt('نام ماه جدید را بنویسید:','خرداد')||'').trim();if(!n)return;const o=p7P();if(o.per.some(x=>x.name==n)){o.cur=o.per.find(x=>x.name==n).id;save();toast('این ماه از قبل بود');return render()}
   const id='m_'+uid();o.per.push({id,name:n,fee:Math.round(+((o.per.find(x=>x.id==o.cur)||{}).fee)||0),pay:{}});o.cur=id;save();toast('✓ ماه «'+n+'» اضافه شد');return render()}
- if(k=='p7New'){const n=(prompt('نام دوره‌ی جدید را بنویسید:','دوره '+MON[+tdy().split('/')[1]%12]+' ماه')||'').trim();if(!n)return;const o=p7P(),id=uid();o.per.push({id,name:n,fee:0,pay:{}});o.cur=id;VP.rx='';VP.sess='';VP.ptk='';VP.gid=null;PTlast=null;PTsel=null;save();toast('✓ «'+n+'» ثبت شد؛ دوره‌ی جدید خالی است. برای آوردن دانش‌آموزان قبلی روی «کپی دانش‌آموزان» بزنید.');return render()}
-  if(k=='p7CopySt'){const o=p7P(),cur=o.cur;
-    const others=o.per.filter(x=>x.id!=cur);
-    if(!others.length)return toast('دورهٔ دیگری برای کپی وجود ندارد.');
-    const opts=others.map((x,i)=>fd(i+1)+') '+x.name).join('\n');
-    const ans=(prompt('دانش‌آموزان کدام دوره به «'+(o.per.find(x=>x.id==cur)||{}).name+'» کپی شوند؟\n'+opts+'\n\nشماره را بنویسید:','1')||'').trim();
-    const ix=parseInt(ans,10)-1;
-    if(!(ix>=0&&ix<others.length))return toast('شماره معتبر نیست.');
-    const src=others[ix].id;
-    // source students: those tagged with src, OR (if src is first/azar) all untagged p7 students
-    const first=String((o.per[0]||{}).id||'azar');
-    let n=0;
-    S.st.forEach(s=>{
-      if(!inC(s,PC))return;
-      const p=s.p7ps||s.pers||s.per;
-      let inSrc=false;
-      if(p==null||p===''||(Array.isArray(p)&&!p.length))inSrc=(String(src)===first||src==='azar');
-      else if(Array.isArray(p))inSrc=p.map(String).includes(String(src));
-      else inSrc=String(p)===String(src);
-      if(!inSrc)return;
-      s.p7ps=Array.isArray(s.p7ps)?s.p7ps.slice():(s.p7ps?[s.p7ps]:[]);
-      if(!s.p7ps.map(String).includes(String(cur))){s.p7ps.push(cur);n++}
-      // ensure they stay in this support course
-      if(!cl(s).includes(PC)){s.courses=cl(s).concat([PC]);s.course=s.courses[0]}
-    });
-    save();toast(n?('✓ '+fd(n)+' دانش‌آموز از «'+others[ix].name+'» به این دوره کپی شد'):'دانش‌آموز جدیدی برای کپی نبود (شاید قبلاً کپی شده‌اند).');
-    return render()}
+ if(k=='p7New'){const n=(prompt('نام دوره‌ی جدید را بنویسید:','دوره '+MON[+tdy().split('/')[1]%12]+' ماه')||'').trim();if(!n)return;const o=p7P(),id=uid();o.per.push({id,name:n,fee:0,pay:{}});o.cur=id;VP.rx='';VP.sess='';VP.ptk='';VP.gid=null;PTlast=null;PTsel=null;save();toast('✓ «'+n+'» ثبت شد. در تب دانش‌آموزان با تیک ثبت‌نام، نفرات قبلی را فعال کنید.');return render()}
+  if(k=='p7On'){const s=stOf(a[1]);if(!s)return;p7Enroll(s,p7Cur());save();toast('✓ «'+s.n+'» در این دوره ثبت‌نام شد');return render()}
+  if(k=='p7Off'){const s=stOf(a[1]);if(!s)return;if(!confirm('ثبت‌نام «'+s.n+'» از این دوره لغو شود؟'))return;p7Unenroll(s,p7Cur());save();toast('ثبت‌نام لغو شد');return render()}
   if(k=='p7Ren'){const o=p7P(),x=o.per.find(q=>q.id==o.cur),n=(prompt('نام دوره:',x.name)||'').trim();if(!n)return;x.name=n;save();return render()}
  if(k=='gNext'){const d=D;if(!d||!d._grid)return;d.date=nd(d.date);if(!okd(d.date))return toast('تاریخ آزمون را از تقویم انتخاب کنید.');if(!String(d.title||'').trim())return toast('نام آزمون را بنویسید.');if(!d.subs.some(x=>String(x).trim()))return toast('حداقل یک درس بنویسید.');d._st=2;return render()}
  if(k=='gBack1'){if(D&&D._grid){D._st=1;return render()}return}
