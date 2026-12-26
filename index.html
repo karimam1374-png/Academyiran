@@ -1104,6 +1104,26 @@ function rxBatch(L){const B=evBatches('jam',L);let k=VP.rx;if(!B.some(b=>b.key==
 const rxRec=(s,k)=>S.ev.find(q=>q.sid==s.id&&q.k=='jam'&&evBK(q)==k&&inEvP(q));
 function ptBox(L,k){const noN=L.filter(s=>nidOf(s).length!=10&&rxRec(s,k));
  return`${noN.length?`<div class="m" style="color:var(--bd);margin-top:6px">⚠ کد ملی ثبت نشده: ${noN.map(s=>E(s.n)).join('، ')} — در «ویرایش دانش‌آموز» کد ملی را وارد کنید.</div>`:''}${PTlast&&!PTlast.sec?`<div class="k" style="background:var(--soft);margin:8px 0 0"><b>✓ ${E(PTlast.name)}</b><div class="m">${fd(PTlast.n)} دانش‌آموز • ${fd(PTlast.mb)} مگابایت${PTlast.bad.length?' • بدون کد ملی (حذف‌شده): '+PTlast.bad.map(E).join('، '):''}</div><div class="row" style="margin-top:6px"><button class="bt s" data-a="ptDl">⬇️ ذخیره فایل پرتال</button><button class="bt s" data-a="ptSend" style="background:#0d9488">📤 ارسال پرتال</button><button class="bt s g" data-a="ptView">👁 پیش‌نمایش</button></div><button class="bt s g" data-a="ptMsg" style="margin-top:4px">📋 کپی پیام راهنما برای دانش‌آموزان</button></div>`:''}`}
+function jamHistPts(sid){
+  return S.ev.filter(x=>x.sid==sid&&x.k=='jam'&&inEvP(x)).sort((a,b)=>jn(a.date)-jn(b.date)||(a.ts||0)-(b.ts||0))
+    .map(e=>{const q=evAll(e);return{d:e.date,p:q.pct,t:e.title||'',code:e.code||''}});
+}
+function jamCardChart(sid){
+  const pts=jamHistPts(sid);
+  if(!pts.length)return'<div class="m" style="margin-top:8px;color:#94a3b8">هنوز نتیجه‌ای ثبت نشده تا نمودار ساخته شود.</div>';
+  const c='#2563eb',avg=pts.map(q=>q.p).filter(v=>v!=null);
+  const mean=avg.length?Math.round(avg.reduce((a,b)=>a+b,0)/avg.length*10)/10:null;
+  const last=pts[pts.length-1];
+  const l=last&&last.p!=null?LP(last.p):LV(0);
+  return`<div style="margin-top:10px;border:1px solid #dbeafe;border-radius:14px;padding:8px 10px;background:linear-gradient(180deg,#eff6ff,#fff)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+      <b style="font-size:13px;color:#1e40af">📈 نمودار عملکرد آزمون‌های جامع</b>
+      <span class="m" style="font-size:12px">${fd(pts.length)} آزمون${mean!=null?' • میانگین '+pctF(mean):''}</span>
+    </div>
+    ${evLine(pts,c,320,120,{avg:mean!=null?pts.map(()=>mean):null})}
+    <div class="m" style="margin-top:2px;font-size:12px">${pts.length==1?'اولین آزمون ثبت شد؛ از آزمون بعد روند پیشرفت دیده می‌شود.':('آخرین: '+(last.t||'آزمون')+' '+dsh(last.d)+' — '+pctF(last.p))}</div>
+  </div>`;
+}
 function jamRpTab(L){const{B,k,b}=rxBatch(L);
  const bi=B.findIndex(x=>x.key==k);
  const R=L.map(s=>({s,e:k?rxRec(s,k):null})),done=R.filter(x=>x.e).sort((x,y)=>(evAll(y.e).pct||0)-(evAll(x.e).pct||0)),rest=R.filter(x=>!x.e);
@@ -1116,11 +1136,9 @@ function jamRpTab(L){const{B,k,b}=rxBatch(L);
  }else{
   h+='<div class="emp">هنوز گزارشی ثبت نشده است. روی «ثبت گزارش جدید» بزنید تا برای همه دانش‌آموزان ثبت‌نام‌شده کارت ساخته شود.</div>';
  }
- h+='<div class="cgrid">'+done.map(({s,e})=>{const q=evAll(e),l=q.pct==null?LV(0):LP(q.pct),rk=evRank(e);return`<div class="k" style="padding:10px 12px"><div class="row" style="gap:10px;align-items:center"><span>${av(s,40)}</span><div style="flex:1;min-width:0"><b style="font-size:16px">${E(s.n)}</b><div class="m">رتبه ${fd(rk.r)} از ${fd(rk.n)}</div></div><span class="sc n" style="background:${l.b};color:${l.c};font-size:14px">${pctF(q.pct)}</span></div><div class="m" style="margin-top:4px">${q.R.map(r=>E(r.s)+' '+pctF(r.pct)).join(' • ')}</div>${mvrB('evImg:'+e.id)}</div>`}).join('');
- h+=rest.map(({s})=>`<div class="k" style="padding:10px 12px"><div class="row" style="gap:10px;align-items:center"><span>${av(s,40)}</span><div style="flex:1"><b>${E(s.n)}</b><div class="m">${B.length?'نتیجه‌ای برای این آزمون ثبت نشده است':'آماده ثبت نتیجه — روی «ثبت گزارش جدید» بزنید'}</div></div></div></div>`).join('')+'</div>';
+ h+='<div class="cgrid">'+done.map(({s,e})=>{const q=evAll(e),l=q.pct==null?LV(0):LP(q.pct),rk=evRank(e);return`<div class="k" style="padding:10px 12px"><div class="row" style="gap:10px;align-items:center"><span>${av(s,40)}</span><div style="flex:1;min-width:0"><b style="font-size:16px">${E(s.n)}</b><div class="m">رتبه ${fd(rk.r)} از ${fd(rk.n)}</div></div><span class="sc n" style="background:${l.b};color:${l.c};font-size:14px">${pctF(q.pct)}</span></div><div class="m" style="margin-top:4px">${q.R.map(r=>E(r.s)+' '+pctF(r.pct)).join(' • ')}</div>${jamCardChart(s.id)}${mvrB('evImg:'+e.id)}</div>`}).join('');
+ h+=rest.map(({s})=>`<div class="k" style="padding:10px 12px"><div class="row" style="gap:10px;align-items:center"><span>${av(s,40)}</span><div style="flex:1"><b>${E(s.n)}</b><div class="m">${B.length?'نتیجه‌ای برای این آزمون ثبت نشده است':'آماده ثبت نتیجه — روی «ثبت گزارش جدید» بزنید'}</div></div></div>${jamCardChart(s.id)}</div>`).join('')+'</div>';
  return h}
-
-/* ===== یک فایل PDF شامل همه‌ی کارنامه‌های یک آزمون جامع (هر دانش‌آموز یک صفحه) ===== */
 async function blobsToPdf(blobs){const enc=new TextEncoder(),parts=[],off=[];let len=0;
  const push=x=>{const b=typeof x=='string'?enc.encode(x):x;parts.push(b);len+=b.length},obj=(n,t)=>{off[n]=len;push(n+' 0 obj\n'+t+'\nendobj\n')};
  const dimOf=async(buf,blob)=>{let i=2;while(i+9<buf.length){if(buf[i]!=0xFF){i++;continue}const m=buf[i+1];if(m==0xFF){i++;continue}if(m>=0xC0&&m<=0xCF&&m!=0xC4&&m!=0xC8&&m!=0xCC)return[(buf[i+7]<<8)|buf[i+8],(buf[i+5]<<8)|buf[i+6]];if(m==0xD8||m==0x01||(m>=0xD0&&m<=0xD7)){i+=2;continue}i+=2+((buf[i+2]<<8)|buf[i+3])}
